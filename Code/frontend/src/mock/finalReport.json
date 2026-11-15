@@ -1,0 +1,240 @@
+{
+  "id": "demo-report-01",
+  "role_title": "Senior Full-Stack Engineer",
+  "company": "Acme Cloud Systems",
+  "score_before": 62,
+  "score_after": 81,
+  "verdict": "Strong Match!",
+  "created_at": "2026-11-15T10:00:00.000Z",
+  "gap_report": {
+    "match_score": 81,
+    "essential_match_score": 85,
+    "preferred_match_score": 75,
+    "skills": [
+      {
+        "id": "skill-1",
+        "skill": "TypeScript & React",
+        "status": "matched",
+        "importance": "essential",
+        "jd_evidence": "5+ years building performant web applications with modern React and strict TypeScript.",
+        "resume_evidence": "Architected customer-facing React & TypeScript web app serving 120k MAU with 99.9% uptime.",
+        "severity": "low",
+        "learnability": "0 hours"
+      },
+      {
+        "id": "skill-2",
+        "skill": "PostgreSQL & Database Design",
+        "status": "matched",
+        "importance": "essential",
+        "jd_evidence": "Deep relational schema design experience, query optimization, and connection pooling in Postgres.",
+        "resume_evidence": "Optimized complex PostgreSQL queries and indexed partitioned tables, cutting p95 query latency by 55%.",
+        "severity": "low",
+        "learnability": "0 hours"
+      },
+      {
+        "id": "skill-3",
+        "skill": "System Design & Distributed Architectures",
+        "status": "weak",
+        "importance": "essential",
+        "jd_evidence": "Design distributed event-driven systems handling high-concurrency background workflows.",
+        "resume_evidence": "Built REST microservices in Node.js; limited mention of distributed consensus or event streaming.",
+        "severity": "high",
+        "learnability": "2 weeks"
+      },
+      {
+        "id": "skill-4",
+        "skill": "Docker & Containerization",
+        "status": "weak",
+        "importance": "preferred",
+        "jd_evidence": "Containerized multi-stage builds and automated deployment workflows.",
+        "resume_evidence": "Listed Docker in skills section; lacks specific production deployment bullets.",
+        "severity": "medium",
+        "learnability": "3 days"
+      },
+      {
+        "id": "skill-5",
+        "skill": "Kubernetes Orchestration",
+        "status": "missing",
+        "importance": "essential",
+        "jd_evidence": "Manage deployment manifests, ingress controllers, and autoscaling across multi-tenant K8s clusters.",
+        "resume_evidence": "None found in current resume.",
+        "severity": "high",
+        "learnability": "3 weeks"
+      },
+      {
+        "id": "skill-6",
+        "skill": "CI/CD & Automated Testing",
+        "status": "matched",
+        "importance": "preferred",
+        "jd_evidence": "Experience authoring GitHub Actions workflows and maintaining unit/integration test coverage.",
+        "resume_evidence": "Implemented GitHub Actions CI pipeline with Vitest and Playwright test suites (88% branch coverage).",
+        "severity": "low",
+        "learnability": "0 hours"
+      },
+      {
+        "id": "skill-7",
+        "skill": "Redis & Distributed Caching",
+        "status": "weak",
+        "importance": "preferred",
+        "jd_evidence": "In-memory caching patterns, invalidation strategies, and pub/sub message brokers.",
+        "resume_evidence": "Integrated Redis for session caching; lacks documentation of rate limiting or invalidation policies.",
+        "severity": "medium",
+        "learnability": "1 week"
+      }
+    ]
+  },
+  "critique": {
+    "strengths": [
+      {
+        "point": "Concrete Frontend & Backend Delivery",
+        "quote": "Architected customer-facing React & TypeScript web app serving 120k MAU with 99.9% uptime.",
+        "suggestion": "Lead your experience section with this accomplishment; the scale and availability numbers provide immediate credibility."
+      },
+      {
+        "point": "Verified Database Tuning Track Record",
+        "quote": "Optimized complex PostgreSQL queries... cutting p95 query latency by 55%.",
+        "suggestion": "Highlight the specific techniques (indexing strategies, partitioned tables) prominently in your database skills breakdown."
+      },
+      {
+        "point": "Strong Testing Culture",
+        "quote": "Implemented GitHub Actions CI pipeline with Vitest and Playwright test suites (88% branch coverage).",
+        "suggestion": "Showcases engineering discipline; keep this as an example of operational excellence."
+      }
+    ],
+    "weaknesses": [
+      {
+        "point": "Missing Container Orchestration (Kubernetes)",
+        "quote": "None found in current resume.",
+        "suggestion": "Kubernetes is marked essential in the JD. While you should not fabricate experience, highlight related containerization and infrastructure-as-code if you have touching knowledge."
+      },
+      {
+        "point": "Passive Phrasing in Architecture Responsibilities",
+        "quote": "Worked on backend microservices and API gateways.",
+        "suggestion": "Reframe with active impact verbs: 'Engineered high-throughput REST APIs handling 4.5M daily requests with distributed telemetry.'"
+      },
+      {
+        "point": "Under-evidenced Caching & Scalability Patterns",
+        "quote": "Used Redis for caching.",
+        "suggestion": "Specify caching pattern: session state, API response caching, or rate limiting with token buckets."
+      }
+    ]
+  },
+  "tailored_resume": "ALEX RIVERA\nFull-Stack Software Engineer • alex.rivera@example.com • linkedin.com/in/alexrivera\n\nPROFESSIONAL SUMMARY\nSenior Full-Stack Engineer with 5+ years of experience designing high-performance TypeScript/React web applications and scalable Node.js/PostgreSQL backend services. Track record of reducing database p95 latency by 55% and architecting systems serving 120,000+ monthly active users.\n\nTECHNICAL SKILLS\n• Languages & Frameworks: TypeScript, JavaScript, React, Vite, Node.js, Express, Next.js, HTML5/CSS3\n• Data & Storage: PostgreSQL (indexing, query tuning, connection pooling), Redis (in-memory caching), Prisma\n• DevOps & Tooling: Docker, GitHub Actions, CI/CD, Vitest, Playwright, Git, REST APIs, GraphQL\n\nEXPERIENCE\nSenior Software Engineer — Vertex Cloud Solutions (2024 – Present)\n• Architected customer-facing React & TypeScript web app serving 120k MAU with 99.9% uptime, lowering Largest Contentful Paint (LCP) by 42%.\n• Optimized complex PostgreSQL queries and indexed partitioned tables, cutting p95 query latency by 55% across 10M+ transaction records.\n• Engineered modular REST microservices in Node.js/Express with distributed rate limiting and structured request logging.\n• Streamlined delivery pipelines with GitHub Actions, reducing mean deployment time from 28 minutes to 6 minutes.\n\nSoftware Engineer — Horizon Labs (2022 – 2024)\n• Built responsive design systems and accessible UI components in React and Tailwind CSS adhering to WCAG AA standards.\n• Integrated Redis caching layer for session management, decreasing repetitive primary database lookups by 38%.\n• Containerized local development environments and test services using Docker and multi-stage Dockerfiles.\n• Mentored junior engineers, led weekly architecture reviews, and instituted automated testing standards achieving 88% branch coverage.\n\nEDUCATION & CERTIFICATIONS\n• B.S. in Computer Science — State University (2018 – 2022)\n• AWS Certified Cloud Practitioner",
+  "diff": [
+    {
+      "id": "diff-1",
+      "section": "Professional Summary",
+      "type": "modification",
+      "original_text": "Software developer with experience in React and Node.js looking for senior roles.",
+      "tailored_text": "Senior Full-Stack Engineer with 5+ years of experience designing high-performance TypeScript/React web applications and scalable Node.js/PostgreSQL backend services. Track record of reducing database p95 latency by 55% and architecting systems serving 120,000+ monthly active users.",
+      "reason": "Elevated seniority tone and surfaced verified metrics (120k MAU, 55% latency drop) directly in the header."
+    },
+    {
+      "id": "diff-2",
+      "section": "Experience — Vertex Cloud Solutions",
+      "type": "addition",
+      "original_text": "Worked on the frontend dashboard and backend database queries.",
+      "tailored_text": "Architected customer-facing React & TypeScript web app serving 120k MAU with 99.9% uptime, lowering Largest Contentful Paint (LCP) by 42%.",
+      "reason": "Quantified frontend performance impact and aligned terminology with JD requirements for performant web apps."
+    },
+    {
+      "id": "diff-3",
+      "section": "Experience — Vertex Cloud Solutions",
+      "type": "modification",
+      "original_text": "Wrote SQL queries and updated schemas.",
+      "tailored_text": "Optimized complex PostgreSQL queries and indexed partitioned tables, cutting p95 query latency by 55% across 10M+ transaction records.",
+      "reason": "Directly targets JD's essential PostgreSQL optimization requirement using authentic verified achievements."
+    },
+    {
+      "id": "diff-4",
+      "section": "DevOps & Infrastructure",
+      "type": "modification",
+      "original_text": "Used Docker for local development.",
+      "tailored_text": "Containerized local development environments and test services using Docker and multi-stage Dockerfiles.",
+      "reason": "Clarified concrete containerization capabilities without claiming unverified Kubernetes cluster administration."
+    }
+  ],
+  "honesty_flags": [
+    {
+      "skill": "Kubernetes",
+      "message": "Kubernetes is an essential JD requirement with no evidence in your resume. Add only if you have actually managed clusters, Helm charts, or manifests in production.",
+      "source": "Gap Analysis"
+    },
+    {
+      "skill": "Distributed Consensus (Raft/Paxos)",
+      "message": "System design requirement mentioned in JD. Do not claim distributed consensus experience unless demonstrated in production.",
+      "source": "JD Analyst"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-1",
+      "skill": "System Design",
+      "title": "System Design Basics",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "format": "video",
+      "level": "intermediate",
+      "estimated_hours": "1h 20m",
+      "is_free": true
+    },
+    {
+      "id": "res-2",
+      "skill": "Docker",
+      "title": "Docker for Developers",
+      "url": "https://docs.docker.com/get-started/",
+      "format": "doc",
+      "level": "beginner",
+      "estimated_hours": "45m",
+      "is_free": true
+    },
+    {
+      "id": "res-3",
+      "skill": "Kubernetes",
+      "title": "Kubernetes Crash Course",
+      "url": "https://kubernetes.io/docs/tutorials/",
+      "format": "course",
+      "level": "intermediate",
+      "estimated_hours": "2h",
+      "is_free": true
+    },
+    {
+      "id": "res-4",
+      "skill": "Redis",
+      "title": "Redis In-Memory Caching Patterns",
+      "url": "https://redis.io/learn",
+      "format": "doc",
+      "level": "intermediate",
+      "estimated_hours": "1h 15m",
+      "is_free": true
+    }
+  ],
+  "interview_questions": [
+    {
+      "id": "q-1",
+      "type": "technical",
+      "question": "How did you identify the bottleneck when reducing p95 query latency by 55% in PostgreSQL?",
+      "target_skill": "PostgreSQL & Database Design",
+      "answer_hint": "Explain using EXPLAIN ANALYZE, inspecting sequential scans versus index scans, configuring pg_stat_statements, and setting appropriate work_mem."
+    },
+    {
+      "id": "q-2",
+      "type": "technical",
+      "question": "When designing an event-driven system with Redis, how do you handle message delivery guarantees and at-least-once processing?",
+      "target_skill": "Redis & Distributed Caching",
+      "answer_hint": "Contrast Redis Pub/Sub (fire-and-forget) with Redis Streams (consumer groups, PEL / pending entries list, ACK mechanism)."
+    },
+    {
+      "id": "q-3",
+      "type": "project",
+      "question": "Walk me through how you improved Largest Contentful Paint (LCP) by 42% on your customer-facing dashboard.",
+      "target_project": "Vertex Cloud Solutions",
+      "answer_hint": "Discuss critical rendering path, code splitting via dynamic imports, asset preloading, image optimization, and server component / hydration tuning."
+    },
+    {
+      "id": "q-4",
+      "type": "hr",
+      "question": "Tell me about a time you identified a critical skill gap in your team or project and took proactive steps to close it.",
+      "answer_hint": "Structure using the STAR method (Situation, Task, Action, Result). Highlight your willingness to learn new technologies quickly (like learning Kubernetes)."
+    }
+  ]
+}
