@@ -27,8 +27,8 @@ export const SITE_CONTENT = {
     links: [
       { label: 'Features', href: '#features', enabled: true },
       { label: 'How it Works', href: '#how-it-works', enabled: true },
-      { label: 'Resources', href: '#resources', enabled: false }, // Hidden for MVP per design doc
-      { label: 'About', href: '#about', enabled: false },         // Hidden for MVP per design doc
+      { label: 'Resources', href: '#resources', enabled: true },
+      { label: 'About', href: '#about', enabled: true },
     ],
     ctaButton: 'Get Started →',
     ctaAriaLabel: 'Get started analyzing your resume',

@@ -12,11 +12,11 @@ export const Navbar: React.FC = () => {
   return (
     <header className="w-full relative z-20">
       <div className="swiss-container py-6 flex items-center justify-between">
-        {/* Left: Wordmark */}
-        <Wordmark size="md" />
+        {/* Left: Wordmark (150% scale) */}
+        <Wordmark size="xl" />
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-700">
+        {/* Center: Navigation Links (150% scale) */}
+        <nav className="hidden md:flex items-center gap-[42px] text-[19.5px] font-medium text-neutral-600">
           {nav.links
             .filter((link) => link.enabled)
             .map((link) => (
@@ -30,13 +30,14 @@ export const Navbar: React.FC = () => {
             ))}
         </nav>
 
-        {/* Right: Black pill CTA button */}
-        <div className="flex items-center gap-3">
+        {/* Right: Black pill CTA button (150% scale) */}
+        <div className="flex items-center gap-4">
           <Button
             variant="primary"
-            size="md"
+            size="lg"
             onClick={() => navigate(ROUTES.ANALYZE)}
             aria-label={nav.ctaAriaLabel}
+            className="text-[18px] px-6 py-3 font-medium"
           >
             {nav.ctaButton}
           </Button>

@@ -5,29 +5,31 @@ import { cn } from '@/utils/cn';
 
 interface WordmarkProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   asLink?: boolean;
 }
 
 export const Wordmark: React.FC<WordmarkProps> = ({
   className,
-  size = 'md',
+  size = 'sm',
   asLink = true,
 }) => {
   const sizeClasses = {
-    sm: 'text-xl',
-    md: 'text-2xl',
-    lg: 'text-3xl sm:text-4xl',
+    sm: 'text-lg gap-2',
+    md: 'text-xl gap-2',
+    lg: 'text-2xl sm:text-3xl gap-2.5',
+    xl: 'text-[27px] gap-3',
   };
 
   const iconSizes = {
     sm: 'w-5 h-5',
     md: 'w-6 h-6',
-    lg: 'w-8 h-8',
+    lg: 'w-7 h-7',
+    xl: 'w-[30px] h-[30px]',
   };
 
   const content = (
-    <div className={cn('inline-flex items-center gap-2 font-display font-bold tracking-tight', sizeClasses[size], className)}>
+    <div className={cn('inline-flex items-center font-display font-bold tracking-tight', sizeClasses[size], className)}>
       {/* Rx Pill Icon: Two angled capsule pills */}
       <svg
         viewBox="0 0 32 32"
@@ -53,7 +55,7 @@ export const Wordmark: React.FC<WordmarkProps> = ({
           rx="3"
           transform="rotate(-45 14 26)"
           fill="currentColor"
-          fillOpacity="0.8"
+          fillOpacity="0.85"
         />
       </svg>
       <span className="text-ink">
