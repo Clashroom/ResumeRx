@@ -1,183 +1,152 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '@/components/layout/Shell';
-import { Button } from '@/components/base/Button';
+import { Navbar } from '@/components/layout/Navbar';
+import ArrowFillButton from '@/components/ui/arrow-fill-button';
 import { HeroPreviewCard } from '@/components/hero/HeroPreviewCard';
 import { FeaturePillars } from '@/components/hero/FeaturePillars';
-import { HeroGraphic } from '@/components/hero/HeroGraphic';
+import { HeroGraphic, HeroBottomLeftAccent } from '@/components/hero/HeroGraphic';
+import { LandingSections } from '@/components/landing/LandingSections';
+import PatternWaves from '@/components/ui/PatternWaves';
 import { SITE_CONTENT } from '@/config/content';
 import { ROUTES } from '@/config/routes';
-import { Sparkles, ShieldCheck, Target, Zap } from 'lucide-react';
+
+const GitHubCircleIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 0.297C5.37 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627 0.297 12 0.297z" />
+  </svg>
+);
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const { home } = SITE_CONTENT;
 
   return (
-    <Shell>
-      {/* Background Graphic Accents */}
-      <HeroGraphic />
+    <Shell showNav={false}>
+      {/* First-Viewport Hero Container: houses flat blue shapes (z-0), Navbar (z-20), Hero Grid & Bottom Strip (z-10) */}
+      <div className="relative min-h-screen flex flex-col justify-between bg-paper overflow-hidden">
+        {/* Flat Modern Swiss Blue Background Shapes */}
+        <HeroGraphic />
 
-      {/* Hero Viewport Section: Sized so entire hero + bottom strip fits in one screen */}
-      <section className="relative z-10 w-full min-h-[calc(100vh-102px)] flex flex-col justify-between pt-2 sm:pt-4 pb-2">
-        <div className="swiss-container flex-1 flex flex-col justify-center my-auto py-2 sm:py-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
-            
-            {/* Left 7 Columns: Typographic Hero */}
-            <div className="lg:col-span-7 flex flex-col items-start pr-0 lg:pr-4">
+        {/* Top Navbar (sits above the top-right blue band) */}
+        <Navbar />
+
+        {/* Main Hero Grid (between Navbar topbar and bottom FeaturePillars) */}
+        <section className="relative flex-1 flex items-center py-4 sm:py-5 overflow-hidden">
+          {/* Interactive PatternWaves background behind hero text & preview cards, bounded between Navbar and FeaturePillars */}
+          <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
+            <PatternWaves
+              preset="silk"
+              color="#7d9ceb"
+              backgroundColor="#ffffff"
+              fade="edges"
+              interactive
+              cursorSize={50}
+              cursorStrength={0.6}
+              pattern="dot"
+              wave="silk"
+              spacing={9}
+              markSize={0.65}
+              depth={1}
+              light={0}
+              shine={1.05}
+              contrast={1.4}
+              speed={0.75}
+              scale={1}
+              direction={20}
+              opacity={0.42}
+              fadeSize={0.6}
+              characters=".:-=+*#%@"
+              intro
+              paused={false}
+            />
+          </div>
+
+          <div className="swiss-container relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
               
-              {/* Tagline Pill */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-ink text-[11px] sm:text-xs font-semibold mb-3.5 shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-accent fill-accent shrink-0" />
-                <span>{home.hero.taglinePill}</span>
-              </div>
+              {/* Left 7 Columns: Typographic Hero shifted upward & pulled inward */}
+              <div className="lg:col-span-7 flex flex-col items-start pr-0 lg:pl-6 lg:pr-4 lg:-mt-0">
 
-              {/* Display Headline: Scaled so "Analyze. Improve. Get Hired." fits on one line */}
-              <h1 className="text-3xl sm:text-4xl md:text-[40px] lg:text-[46px] font-display font-black tracking-[-0.035em] leading-[1.08] mb-3.5">
-                <span className="block text-ink">
-                  {SITE_CONTENT.brand.namePrefix}
-                  <span className="text-accent">{SITE_CONTENT.brand.nameSuffix}</span>
-                </span>
-                <span className="block text-ink mt-0.5 sm:mt-1 whitespace-normal sm:whitespace-nowrap">
-                  {home.hero.headline}
-                </span>
-              </h1>
+                {/* Display Headline: Large ResumeRx over slightly smaller single-line tagline */}
+                <h1 className="font-display mb-4">
+                  <span className="block text-[50px] sm:text-[62px] lg:text-[68px] xl:text-[72px] font-extrabold tracking-[-0.035em] leading-[1.0] text-ink">
+                    {SITE_CONTENT.brand.namePrefix}
+                    <span className="text-accent">{SITE_CONTENT.brand.nameSuffix}</span>
+                  </span>
+                  <span className="block text-[26px] sm:text-[34px] lg:text-[38px] xl:text-[40px] font-bold tracking-[-0.03em] leading-[1.14] text-ink mt-1.5 whitespace-normal lg:whitespace-nowrap">
+                    {home.hero.headline}
+                  </span>
+                </h1>
 
-              {/* Two-Line Description */}
-              <p className="text-xs sm:text-[13.5px] text-neutral-600 max-w-md leading-relaxed mb-5">
-                {home.hero.description}
-              </p>
-
-              {/* Coral Primary CTA Button */}
-              <div>
-                <Button
-                  variant="hero"
-                  size="md"
-                  onClick={() => navigate(ROUTES.ANALYZE)}
-                  aria-label={home.hero.primaryCtaAriaLabel}
-                  className="text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <span>{home.hero.primaryCta}</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Right 5 Columns: Floating Product Preview Card */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end mt-2 lg:mt-0">
-              <HeroPreviewCard />
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom 4-Column Feature Strip (Sits docked at bottom of initial viewport) */}
-        <div className="swiss-container mt-auto">
-          <FeaturePillars />
-        </div>
-      </section>
-
-      {/* Below the Fold: How it Works & Features (MVP anchors) */}
-      <section id="how-it-works" className="w-full bg-mist/60 hairline-t hairline-b py-14 sm:py-16">
-        <div className="swiss-container">
-          <div className="max-w-2xl mb-10">
-            <span className="text-[11px] font-bold text-accent uppercase tracking-wider block mb-1.5">
-              Simple 3-Step Process
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-ink tracking-tight">
-              From raw resume to job-ready in seconds
-            </h2>
-            <p className="text-muted text-xs sm:text-sm mt-1.5">
-              No account creation required for MVP. Upload your documents, watch the multi-agent pipeline analyze your fit, and get actionable recommendations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="bg-paper p-5 rounded-2xl border border-rule">
-              <span className="text-xl font-display font-black text-accent block mb-2">01</span>
-              <h3 className="text-base font-bold text-ink mb-1.5">Upload Resume & Job Description</h3>
-              <p className="text-xs text-muted leading-relaxed">
-                Accepts PDF or DOCX for resumes, plus text, screenshots, or scanned PDFs for the job description.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-paper p-5 rounded-2xl border border-rule">
-              <span className="text-xl font-display font-black text-accent block mb-2">02</span>
-              <h3 className="text-base font-bold text-ink mb-1.5">Transparent Evidence Match</h3>
-              <p className="text-xs text-muted leading-relaxed">
-                Every requirement is cross-referenced with exact lines from your resume. No vague AI scores or fabricated credentials.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-paper p-5 rounded-2xl border border-rule">
-              <span className="text-xl font-display font-black text-accent block mb-2">03</span>
-              <h3 className="text-base font-bold text-ink mb-1.5">Tailor & Close the Gaps</h3>
-              <p className="text-xs text-muted leading-relaxed">
-                Receive an improved before/after tailored resume and curated, verified free resources for every missing skill.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Overview */}
-      <section id="features" className="w-full py-14 sm:py-16">
-        <div className="swiss-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
-              <span className="text-[11px] font-bold text-accent uppercase tracking-wider block mb-1.5">
-                Core Philosophy
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-ink tracking-tight">
-                Designed for high-stakes placement reviews
-              </h2>
-              <p className="text-muted text-xs sm:text-sm mt-2 leading-relaxed">
-                Judges and recruiters need clarity in 10 seconds. ResumeRx highlights true strengths and honest gaps with zero fluff.
-              </p>
-              <div className="mt-5">
-                <Button variant="primary" size="sm" onClick={() => navigate(ROUTES.ANALYZE)}>
-                  Get Started →
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl border border-rule bg-paper">
-                <ShieldCheck className="w-5 h-5 text-ok mb-1.5" />
-                <h4 className="text-xs font-bold text-ink">Zero Hallucinations</h4>
-                <p className="text-[11px] text-muted mt-0.5">
-                  Honesty flags ensure skills without evidence are never silently injected into your resume.
+                {/* Editorial 3-Line Description */}
+                <p className="text-[15px] sm:text-[16px] font-medium text-ink max-w-[490px] leading-[1.58] mb-7">
+                  {home.hero.description}
                 </p>
+
+                {/* Hero CTA Row: Primary & Secondary ArrowFillButton CTAs */}
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <ArrowFillButton
+                    btnText={home.hero.primaryCta}
+                    href={ROUTES.ANALYZE}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(ROUTES.ANALYZE);
+                    }}
+                    aria-label={home.hero.primaryCtaAriaLabel}
+                    bgColor="#2B56D2"
+                    borderColor="#2B56D2"
+                    textColor="#FFFFFF"
+                    fillBgColor="#FFFFFF"
+                    fillTextColor="#2B56D2"
+                    hoverFillBgColor="#FFFFFF"
+                    hoverFillTextColor="#2B56D2"
+                    arrowColor="#2B56D2"
+                    hoverArrowColor="#2B56D2"
+                    className="shadow-sm hover:shadow-md transition-shadow"
+                  />
+
+                  <ArrowFillButton
+                    btnText={home.hero.githubCta}
+                    href={home.hero.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={home.hero.githubCtaAriaLabel}
+                    bgColor="#FFFFFF"
+                    borderColor="#2B56D2"
+                    textColor="#2B56D2"
+                    fillBgColor="#2B56D2"
+                    fillTextColor="#FFFFFF"
+                    hoverFillBgColor="#2B56D2"
+                    hoverFillTextColor="#FFFFFF"
+                    arrowColor="#FFFFFF"
+                    hoverArrowColor="#FFFFFF"
+                    circleIcon={GitHubCircleIcon}
+                  />
+                </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-rule bg-paper">
-                <Target className="w-5 h-5 text-accent mb-1.5" />
-                <h4 className="text-xs font-bold text-ink">Verified Free Learning</h4>
-                <p className="text-[11px] text-muted mt-0.5">
-                  Direct links to vetted free courses, documentation, and primers with estimated time commitments.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-rule bg-paper">
-                <Zap className="w-5 h-5 text-warn mb-1.5" />
-                <h4 className="text-xs font-bold text-ink">Instant Before/After Diff</h4>
-                <p className="text-[11px] text-muted mt-0.5">
-                  Inspect exact sentence-level rephrasings and see how your match score rises from 62% to 81%.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl border border-rule bg-paper">
-                <Sparkles className="w-5 h-5 text-accent mb-1.5" />
-                <h4 className="text-xs font-bold text-ink">Open Source Stack</h4>
-                <p className="text-[11px] text-muted mt-0.5">
-                  Your files remain private, kept in memory only, and can be permanently deleted with one click.
-                </p>
+              {/* Right 5 Columns: Floating Match Score Card & Tilted Job Description Document pulled inward */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end mt-2 lg:mt-0 lg:pr-0">
+                <HeroPreviewCard />
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Bottom 4-Column Rectangular Feature Bar — flush with bottom edge; sits OVER bottom-right blue (z-0) and UNDER bottom-left blue (z-20) */}
+        <div className="relative z-10 w-full bg-paper border-t border-neutral-200/90">
+          
+            <FeaturePillars />
+          
         </div>
-      </section>
+
+        {/* Bottom-left blue quarter-circle layered ON TOP OF the rectangular bar */}
+        <HeroBottomLeftAccent />
+      </div>
+
+      {/* Below the Fold: Redesigned Swiss Landing Sections (How it Works, Features, Trust, Resources, FAQ, Final CTA) */}
+      <LandingSections />
     </Shell>
   );
 };

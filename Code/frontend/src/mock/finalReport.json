@@ -5,11 +5,13 @@
   "score_before": 62,
   "score_after": 81,
   "verdict": "Strong Match!",
+  "confidence_note": "High extraction confidence across 7 requirements. Personal identifiers were masked before analysis.",
   "created_at": "2026-11-15T10:00:00.000Z",
   "gap_report": {
     "match_score": 81,
     "essential_match_score": 85,
     "preferred_match_score": 75,
+    "unrecognised_skills": ["Internal Meshctl CLI", "Custom Telemetry DSL"],
     "skills": [
       {
         "id": "skill-1",
@@ -169,43 +171,51 @@
   "resources": [
     {
       "id": "res-1",
-      "skill": "System Design",
+      "skill": "System Design & Distributed Architectures",
       "title": "System Design Basics",
+      "provider": "ByteByteGo Open Lectures",
       "url": "https://github.com/donnemartin/system-design-primer",
       "format": "video",
       "level": "intermediate",
       "estimated_hours": "1h 20m",
-      "is_free": true
+      "is_free": true,
+      "last_verified": "Dec 2026"
     },
     {
       "id": "res-2",
-      "skill": "Docker",
+      "skill": "Docker & Containerization",
       "title": "Docker for Developers",
+      "provider": "Docker Official Docs",
       "url": "https://docs.docker.com/get-started/",
       "format": "doc",
       "level": "beginner",
       "estimated_hours": "45m",
-      "is_free": true
+      "is_free": true,
+      "last_verified": "Dec 2026"
     },
     {
       "id": "res-3",
-      "skill": "Kubernetes",
+      "skill": "Kubernetes Orchestration",
       "title": "Kubernetes Crash Course",
+      "provider": "Kubernetes.io",
       "url": "https://kubernetes.io/docs/tutorials/",
       "format": "course",
       "level": "intermediate",
       "estimated_hours": "2h",
-      "is_free": true
+      "is_free": true,
+      "last_verified": "Dec 2026"
     },
     {
       "id": "res-4",
-      "skill": "Redis",
+      "skill": "Redis & Distributed Caching",
       "title": "Redis In-Memory Caching Patterns",
+      "provider": "Redis Learn",
       "url": "https://redis.io/learn",
       "format": "doc",
       "level": "intermediate",
       "estimated_hours": "1h 15m",
-      "is_free": true
+      "is_free": true,
+      "last_verified": "Dec 2026"
     }
   ],
   "interview_questions": [

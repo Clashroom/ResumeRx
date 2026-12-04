@@ -25,12 +25,12 @@ export const SITE_CONTENT = {
   // ---------------------------------------------------------------------------
   nav: {
     links: [
-      { label: 'Features', href: '#features', enabled: true },
       { label: 'How it Works', href: '#how-it-works', enabled: true },
+      { label: 'Features', href: '#features', enabled: true },
       { label: 'Resources', href: '#resources', enabled: true },
       { label: 'About', href: '#about', enabled: true },
     ],
-    ctaButton: 'Get Started →',
+    ctaButton: 'Get Started',
     ctaAriaLabel: 'Get started analyzing your resume',
   },
 
@@ -45,8 +45,11 @@ export const SITE_CONTENT = {
       headline: 'Analyze. Improve. Get Hired.',
       description:
         'Compare your resume with job descriptions to get a match score, identify skill gaps, and access resources to fill them — plus expert tips to tailor your resume.',
-      primaryCta: 'Start Analyzing →',
+      primaryCta: 'Start Analyzing',
       primaryCtaAriaLabel: 'Start analyzing your resume now',
+      githubCta: 'Star on GitHub',
+      githubUrl: 'https://github.com',
+      githubCtaAriaLabel: 'Star ResumeRx on GitHub',
     },
 
     // Right-column static product preview card (as seen in reference hero)
@@ -116,6 +119,221 @@ export const SITE_CONTENT = {
         iconName: 'Lightbulb',
       },
     ],
+
+    // Below-the-fold Landing Sections (Guide §8.1)
+    howItWorks: {
+      eyebrow: 'How it Works',
+      title: 'Four steps to job-ready.',
+      subtitle:
+        'No account required. Upload your resume and target job description, review what is masked, and inspect an evidence-backed gap report.',
+      steps: [
+        {
+          number: '1',
+          title: 'Upload documents',
+          description:
+            'Add a PDF or DOCX resume alongside pasted job requirements, screenshots, or a job description PDF.',
+          icon: 'Upload',
+        },
+        {
+          number: '2',
+          title: 'Verify evidence',
+          description:
+            'ResumeRx masks personal details, separates must-have and preferred skills, and links exact matching lines.',
+          icon: 'ScanSearch',
+        },
+        {
+          number: '3',
+          title: 'Improve phrasing',
+          description:
+            'Review side-by-side bullet suggestions grounded strictly in achievements you have already demonstrated.',
+          icon: 'Sparkles',
+        },
+        {
+          number: '4',
+          title: 'Close skill gaps',
+          description:
+            'Follow a ranked roadmap of vetted free resources and rehearse interview questions drawn from your diff.',
+          icon: 'BookOpen',
+        },
+      ],
+    },
+
+    features: {
+      eyebrow: 'Features',
+      title: 'Clarity in ten seconds.',
+      rows: [
+        {
+          id: 'score',
+          label: 'Match Score',
+          title: 'Scoring tied to a public rubric.',
+          description:
+            'See your fit broken into essential and preferred requirements, plus how clearer phrasing lifts visibility without inflating claims.',
+          bullets: [
+            'Weighted rubric across must-have and good-to-have skills',
+            'Clear Strong Match, Promising Fit, and Needs Attention bands',
+            'Before and after score delta grounded in existing resume lines',
+          ],
+        },
+        {
+          id: 'gaps',
+          label: 'Skill Gaps',
+          title: 'Requirements paired with exact quotes.',
+          description:
+            'No opaque percentages. Expand any requirement to compare the job description line against the matching sentence from your resume.',
+          bullets: [
+            'Matched, Weak Evidence, Missing, and Unrecognised states',
+            'Icon, text label, and status color paired on every row',
+            'Interactive Skill Graph to inspect requirement clusters',
+          ],
+        },
+        {
+          id: 'tailor',
+          label: 'Honest Tailoring',
+          title: 'Suggestions that never fabricate.',
+          description:
+            'When a role asks for a skill absent from your background, ResumeRx raises an Honesty Flag instead of writing it into your resume.',
+          bullets: [
+            'Side-by-side and combined diff views with clear rationale',
+            'Explicit Honesty Flags for unverified job requirements',
+            'One-click plain-text copy and clean print-to-PDF export',
+          ],
+        },
+        {
+          id: 'roadmap',
+          label: 'Learning & Prep',
+          title: 'Free resources and targeted prep.',
+          description:
+            'Close missing skills with free documentation, courses, and labs. Then practice technical, project, and behavioral questions from your diff.',
+          bullets: [
+            'Format, difficulty, duration, and verification date on every link',
+            'Honest empty state when no vetted free resource exists yet',
+            'Interview answer hints tailored to your actual projects',
+          ],
+        },
+      ],
+    },
+
+    trust: {
+      eyebrow: 'Trust & Privacy',
+      title: 'Private and honest by design.',
+      subtitle:
+        'Your career documents never train models and are never retained in an account database.',
+      ctaLabel: 'Read full privacy approach →',
+      pillars: [
+        {
+          title: 'Personal details are masked before analysis',
+          description:
+            'Names, emails, phone numbers, and profile links can be previewed and redacted before text enters the analysis pipeline.',
+          icon: 'EyeOff',
+        },
+        {
+          title: 'Your resume is discarded after processing',
+          description:
+            'Source uploads stay in memory only for your active session. Download your PDF before leaving, or delete the report in one click.',
+          icon: 'ShieldCheck',
+        },
+        {
+          title: 'Missing skills are flagged, never guessed',
+          description:
+            'Unmatched or unrecognised skills are reported plainly with confidence notices instead of fabricated credentials.',
+          icon: 'FileCheck2',
+        },
+      ],
+    },
+
+    resourcesPreview: {
+      eyebrow: 'Curated Library',
+      title: 'Vetted free learning resources.',
+      subtitle:
+        'Every link is free to access and tagged with format, difficulty level, time commitment, and last-verified date.',
+      ctaLabel: 'Browse full resource library →',
+    },
+
+    faq: {
+      eyebrow: 'FAQ',
+      title: 'Common questions.',
+      items: [
+        {
+          q: 'Is my resume stored after I close the report?',
+          a: 'No. Source files are processed in memory and discarded after your session. Because reports are not kept in a user account database, download your PDF or copy your tailored text before leaving the page.',
+        },
+        {
+          q: 'How is the match score calculated?',
+          a: 'Essential (must-have) requirements carry higher weight than preferred skills. Scores map to three bands: Strong Match (80 to 100%), Promising Fit (60 to 79%), and Needs Attention (0 to 59%). Full details are documented on the About page.',
+        },
+        {
+          q: 'Will ResumeRx add skills I do not actually have?',
+          a: 'Never. If a job description requires a skill without evidence in your resume, it is marked Missing and surfaced as an Honesty Flag so you decide whether to learn it or omit it.',
+        },
+        {
+          q: 'Are all recommended learning resources genuinely free?',
+          a: 'Yes. Our curated library indexes official documentation, open-source primers, free interactive sandboxes, and public courses, each stamped with its format, estimated duration, and last-verified date.',
+        },
+        {
+          q: 'What file formats are supported?',
+          a: 'Resumes accept PDF and DOCX up to 10 MB (or plain pasted text). Job descriptions accept pasted text, up to 5 screenshots (PNG, JPG, WEBP), or a multi-page PDF with an OCR review step before analysis.',
+        },
+        {
+          q: 'Which roles are supported?',
+          a: 'ResumeRx works best for software, data, product, cloud, and technical engineering roles where requirements map cleanly to demonstrable skills and project evidence.',
+        },
+      ],
+    },
+
+    finalCta: {
+      eyebrow: 'Get Started',
+      title: 'Check your match today.',
+      subtitle:
+        'Upload your resume and target job description for an evidence-backed match report, honest tailoring tips, and a free learning roadmap.',
+      buttonLabel: 'Start Analyzing',
+    },
+  },
+
+  footer: {
+    contactEmail: 'clashroom.dev@gmail.com',
+    githubUrl: 'https://github.com/clashroom',
+    copyright: '© 2026 ResumeRx. Open-source, evidence-first resume diagnostics.',
+  },
+
+  resourcesPage: {
+    eyebrow: 'Vetted Learning Index',
+    title: 'Free Learning Resources',
+    subtitle:
+      'Every resource is free to access and tagged with format, difficulty level, estimated duration, and last-verified date.',
+    searchPlaceholder: 'Search by skill, topic, or provider (e.g. Docker, Redis)...',
+    emptyTitle: 'No vetted resource matched your filters',
+    emptySubtitle: 'Try clearing a filter or browsing all indexed skills.',
+    emptyAction: 'Reset filters',
+  },
+
+  aboutPage: {
+    eyebrow: 'Mission & Methodology',
+    title: 'Honest resume diagnostics, built on verifiable evidence.',
+    subtitle:
+      'ResumeRx helps candidates understand how their existing experience aligns with real job descriptions — without opaque scores or fabricated claims.',
+    rubricTitle: 'Transparent Scoring Rubric',
+    rubricSubtitle:
+      'Scores reflect documented evidence across essential and preferred requirements, never keyword stuffing.',
+    limitationsTitle: 'Known Limitations',
+    limitations: [
+      'Scans and heavily stylized multi-column PDFs can lose reading order during extraction; use the OCR Review step or paste plain text if anything looks off.',
+      'Emerging or internal proprietary tools may appear under Unrecognised Skills when they are not yet in our skill taxonomy.',
+      'No automated score replaces a human recruiter conversation; treat ResumeRx as a structured pre-flight check.',
+    ],
+  },
+
+  privacyPage: {
+    eyebrow: 'Data Handling',
+    title: 'Privacy in Plain Language',
+    subtitle:
+      'We designed ResumeRx around discard-after-processing so you never have to trust a permanent resume database.',
+  },
+
+  termsPage: {
+    eyebrow: 'Terms of Use',
+    title: 'Simple, Transparent Terms',
+    subtitle:
+      'Guidelines for using ResumeRx responsibly when preparing job applications.',
   },
 
   // ---------------------------------------------------------------------------
@@ -125,7 +343,7 @@ export const SITE_CONTENT = {
     pageTitle: 'Analyze Resume & Job Description',
     pageSubtitle:
       'Upload your documents to see how well you match, identify gaps, and receive tailored resume improvements.',
-    
+
     // Panel 01: Resume
     resumePanel: {
       stepNumber: '01',
@@ -207,7 +425,7 @@ export const SITE_CONTENT = {
     pageTitle: 'Analyzing Your Match',
     pageSubtitle: 'Watch our multi-agent pipeline process your resume and job description in parallel.',
     pipelineHeader: 'Agent Pipeline Execution',
-    
+
     // Agent descriptions matching Section 6
     agents: {
       jd_analyst: {
@@ -344,7 +562,7 @@ export const SITE_CONTENT = {
     pageTitle: 'Tailored Resume & Diff',
     pageSubtitle:
       'The same authentic experience, restructured to highlight verified JD requirements without fabrication.',
-    
+
     scoreHeader: {
       title: 'Score Progression',
       scoreFormat: '{before} → {after}',

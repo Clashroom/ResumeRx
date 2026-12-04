@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeRx → Placed! — Motion Picture Studio (1080p)</title>
+  <style>
+    :root {
+      --ink: #0A0A0A;
+      --paper: #FFFFFF;
+      --mist: #F5F5F4;
+      --rule: #E5E5E3;
+      --muted: #6B6B6B;
+      --accent: #2B56D2;
+      --ok: #2E9E6B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--mist);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .studio {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(10, 10, 10, 0.06);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #E7EEFC;
+      color: var(--accent);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    button, select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    button:hover, select:hover { background: var(--mist); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    button.primary:hover { opacity: 0.92; background: var(--accent); }
+    button.export {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    button.export:hover { opacity: 0.88; background: var(--ink); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scrubber-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .scrubber-bar input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--accent);
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-note {
+      max-width: 1080px;
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <div class="topbar">
+      <div class="title">
+        <span>Resume<span style="color:#2B56D2">Rx</span> → Placed!</span>
+        <span class="badge">1920 × 1080 · 60 FPS</span>
+      </div>
+      <div class="actions">
+        <button id="playBtn" class="primary" type="button">Pause</button>
+        <button id="replayBtn" type="button">Replay</button>
+        <select id="speedSelect" aria-label="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+        <button id="themeBtn" type="button">Theme: Swiss Light</button>
+        <button id="exportWebmBtn" class="export" type="button">Export 1080p WebM</button>
+        <button id="exportSvgBtn" type="button">Download SVG</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </div>
+
+    <div class="scrubber-bar">
+      <span id="phaseLabel" class="mono" style="min-width: 240px;">01 · Rx Extends from R</span>
+      <input id="scrubber" type="range" min="0" max="4.8" step="0.01" value="0" aria-label="Animation timeline" />
+      <span id="timeLabel" class="mono">0.00s / 4.80s</span>
+    </div>
+  </div>
+
+  <div class="status-note">
+    <span id="exportStatus">Ready — click Export 1080p WebM to render a 60fps motion picture file locally.</span>
+    <span>Modern Swiss Vector Engine</span>
+  </div>
+
+  <script>
+    const GLYPHS = {
+      R: { advance: 72, d: "M0,-100 H42 C60,-100 70,-88 70,-72 C70,-58 62,-47 47,-44 L70,0 H51 L30,-42 H17 V0 H0 Z M17,-85 V-57 H40 C49,-57 53,-63 53,-71 C53,-79 49,-85 40,-85 Z" },
+      P: { advance: 79, d: "M0,-100 H42 C60,-100 70,-88 70,-72 C70,-56 60,-44 42,-44 H17 V0 H0 Z M17,-85 V-59 H40 C49,-59 53,-64 53,-72 C53,-80 49,-85 40,-85 Z" },
+      e: { advance: 64, d: "M29,-75 C46,-75 57,-63 57,-42 V-33 H15 C16,-19 22,-13 31,-13 C38,-13 43,-16 45,-21 L57,-14 C52,-4 42,1.5 30,1.5 C12,1.5 0,-12 0,-37 C0,-61 12,-75 29,-75 Z M15,-45 H42 C41,-56 36,-62 29,-62 C21,-62 16,-56 15,-45 Z" },
+      s: { advance: 55, d: "M25,-75 C39,-75 48,-68 50,-56 L36,-52 C35,-59 31,-62 25,-62 C19,-62 15,-59 15,-54 C15,-49 19,-47 28,-44 L34,-42 C46,-38 52,-32 52,-21 C52,-7 41,1.5 26,1.5 C11,1.5 1,-6 -1,-19 L14,-23 C15,-15 20,-12 26,-12 C33,-12 37,-15 37,-20 C37,-25 33,-28 24,-31 L18,-33 C6,-37 1,-43 1,-53 C1,-67 11,-75 25,-75 Z" },
+      u: { advance: 65, d: "M0,-74 H16 V-29 C16,-18 20,-13 28,-13 C36,-13 41,-19 41,-31 V-74 H57 V0 H42 V-10 C38,-2 31,1.5 22,1.5 C8,1.5 0,-8 0,-25 Z" },
+      m: { advance: 96, d: "M0,-74 H15 V-64 C19,-71 25,-75 34,-75 C42,-75 48,-71 51,-63 C55,-71 62,-75 71,-75 C83,-75 90,-66 90,-50 V0 H74 V-46 C74,-56 70,-61 64,-61 C57,-61 53,-56 53,-46 V0 H37 V-46 C37,-56 33,-61 27,-61 C20,-61 16,-56 16,-46 V0 H0 Z" },
+      l: { advance: 26, d: "M0,-100 H16 V0 H0 Z" },
+      a: { advance: 63, d: "M28,-75 C45,-75 55,-65 55,-48 V0 H40 V-10 C36,-2 29,1.5 20,1.5 C8,1.5 0,-6 0,-19 C0,-33 10,-40 27,-42 L40,-44 V-48 C40,-57 35,-62 27,-62 C20,-62 16,-58 15,-52 L1,-56 C4,-68 14,-75 28,-75 Z M40,-32 L28,-30 C19,-29 15,-25 15,-19 C15,-13 19,-10 25,-10 C34,-10 40,-17 40,-27 Z" },
+      c: { advance: 59, d: "M30,-75 C44,-75 54,-66 56,-51 L41,-48 C40,-57 36,-62 30,-62 C21,-62 16,-53 16,-37 C16,-20 21,-12 30,-12 C37,-12 41,-17 42,-26 L57,-23 C54,-7 45,1.5 30,1.5 C12,1.5 0,-12 0,-37 C0,-61 12,-75 30,-75 Z" },
+      d: { advance: 68, d: "M42,-100 H58 V0 H43 V-10 C39,-2 32,1.5 23,1.5 C9,1.5 0,-12 0,-37 C0,-61 9,-75 23,-75 C32,-75 38,-71 42,-64 Z M29,-61 C20,-61 16,-52 16,-37 C16,-21 20,-12 29,-12 C38,-12 42,-21 42,-37 C42,-52 38,-61 29,-61 Z" },
+      "!": { advance: 20, d: "M1,-100 H18 L15,-27 H4 Z M1,-17 H18 V0 H1 Z" }
+    };
+
+    const PATHS = {};
+    for (const [k, v] of Object.entries(GLYPHS)) {
+      PATHS[k] = new Path2D(v.d);
+    }
+
+    const SPARKS = [
+      { vx: 28, vy: -42, rot: 140, size: 7, type: "accent" },
+      { vx: 58, vy: -22, rot: -180, size: 6, type: "accent" },
+      { vx: -18, vy: 28, rot: 95, size: 5.5, type: "ink" },
+      { vx: 46, vy: 36, rot: 210, size: 7.5, type: "accent" },
+      { vx: 12, vy: 48, rot: -120, size: 5, type: "ok" },
+      { vx: -28, vy: -18, rot: 160, size: 5.5, type: "accent" }
+    ];
+
+    function buildOffsets(str) {
+      let x = 0;
+      const list = [];
+      for (const ch of str) {
+        list.push({ ch, x });
+        x += GLYPHS[ch].advance;
+      }
+      return { list, totalWidth: x };
+    }
+
+    const RESUME_WORD = buildOffsets("Resume");
+    const LACED_WORD = buildOffsets("laced!");
+    const RESUME_START_X = -249;
+    const RX_START_X = RESUME_START_X + RESUME_WORD.totalWidth; // +167
+    const P_FINAL_X = -191;
+    const LACED_FINAL_X = P_FINAL_X + GLYPHS.P.advance; // -112
+
+    const DURATION = 4.80;
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInCubic = t => t * t * t;
+    const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const easeOutExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const easeOutBack = t => {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+    const hexToRgb = h => {
+      const n = parseInt(h.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const lerpColor = (aHex, bHex, t) => {
+      const a = hexToRgb(aHex), b = hexToRgb(bHex);
+      return `rgb(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))})`;
+    };
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    let darkTheme = false;
+
+    function drawSegment(x1, y1, x2, y2, progress, width, color) {
+      if (progress <= 0) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "butt";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(lerp(x1, x2, progress), lerp(y1, y2, progress));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFrame(t) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const BG = darkTheme ? "#0B0D12" : "#FFFFFF";
+      const INK = darkTheme ? "#F4F4F5" : "#0A0A0A";
+      const COBALT = darkTheme ? "#5B84FF" : "#2B56D2";
+      const EMERALD = darkTheme ? "#34D399" : "#2E9E6B";
+      const GRID = darkTheme ? "rgba(255,255,255,0.05)" : "rgba(10,10,10,0.04)";
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Swiss grid
+      ctx.strokeStyle = GRID;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let gx = 0; gx <= W; gx += 60) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+      for (let gy = 0; gy <= H; gy += 60) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+      ctx.stroke();
+
+      // World coordinate transform: center horizontally, baseline near vertical center
+      ctx.save();
+      const SCALE = 2.25;
+      ctx.translate(W / 2, H / 2 + 78);
+      ctx.scale(SCALE, SCALE);
+
+      // Baseline guide & registration marks
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.strokeStyle = COBALT;
+      ctx.lineWidth = 0.8;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(-390, 0);
+      ctx.lineTo(390, 0);
+      ctx.stroke();
+      ctx.restore();
+
+      const loopOut = 1 - easeInCubic(seg(t, 4.42, 4.80));
+      const introT = easeOutExpo(seg(t, 0.00, 0.38));
+      const introY = lerp(24, 0, introT);
+
+      const legExtT = 0.74 + 0.26 * easeOutCubic(seg(t, 0.24, 0.64));
+      const crossExtT = easeOutExpo(seg(t, 0.48, 0.86));
+
+      // 1. "Resume" slides left
+      const resumeSlideT = easeInCubic(seg(t, 1.42, 1.98));
+      const resumeX = lerp(RESUME_START_X, -860, resumeSlideT);
+      const resumeOp = introT * (1 - clamp01(resumeSlideT * 1.25)) * loopOut;
+      if (resumeOp > 0.005) {
+        ctx.save();
+        ctx.translate(resumeX, introY);
+        ctx.globalAlpha = resumeOp;
+        ctx.fillStyle = INK;
+        for (const item of RESUME_WORD.list) {
+          ctx.save();
+          ctx.translate(item.x, 0);
+          ctx.fill(PATHS[item.ch], "evenodd");
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 2. Rx -> P anchor glide & break
+      const anchorT = easeInOutCubic(seg(t, 1.58, 2.22));
+      const rxX = lerp(RX_START_X, P_FINAL_X, anchorT);
+      const isBroken = t >= 1.88;
+      const breakT = seg(t, 1.88, 2.58);
+      const breakEase = easeOutCubic(breakT);
+      const pColorT = easeInOutCubic(seg(t, 1.95, 2.50));
+
+      ctx.save();
+      ctx.translate(rxX, introY);
+
+      // Persistent P
+      ctx.save();
+      ctx.globalAlpha = introT * loopOut;
+      ctx.fillStyle = lerpColor(COBALT, INK, pColorT);
+      ctx.fill(PATHS.P, "evenodd");
+      ctx.restore();
+
+      if (!isBroken) {
+        ctx.save();
+        ctx.globalAlpha = introT * loopOut;
+        drawSegment(34, -50, 80, 8, legExtT, 16, COBALT);
+        drawSegment(82, -28, 50, 8, crossExtT, 14.5, COBALT);
+        ctx.restore();
+      } else {
+        const shardOp = clamp01(1 - easeInCubic(seg(t, 2.00, 2.55)));
+        if (shardOp > 0.005) {
+          // Shard 1: upper R-leg
+          ctx.save();
+          ctx.globalAlpha = shardOp;
+          ctx.translate(lerp(0, 14, breakEase), lerp(0, 48, breakT * breakT));
+          ctx.translate(46, -34);
+          ctx.rotate((lerp(0, 26, breakEase) * Math.PI) / 180);
+          ctx.translate(-46, 34);
+          drawSegment(36, -47, 56, -22, 1, 16, COBALT);
+          ctx.restore();
+
+          // Shard 2: extended "\" arm
+          ctx.save();
+          ctx.globalAlpha = shardOp;
+          ctx.translate(lerp(0, 42, breakEase), lerp(0, 62, breakT * breakT));
+          ctx.translate(68, -7);
+          ctx.rotate((lerp(0, 46, breakEase) * Math.PI) / 180);
+          ctx.translate(-68, 7);
+          drawSegment(56, -22, 80, 8, 1, 15, COBALT);
+          ctx.restore();
+
+          // Shard 3: "/" cross-arm
+          ctx.save();
+          ctx.globalAlpha = shardOp;
+          ctx.translate(lerp(0, -14, breakEase), lerp(0, 74, breakT * breakT));
+          ctx.translate(66, -10);
+          ctx.rotate((lerp(0, -38, breakEase) * Math.PI) / 180);
+          ctx.translate(-66, 10);
+          drawSegment(82, -28, 50, 8, 1, 14.5, COBALT);
+          ctx.restore();
+        }
+
+        // Fracture flash & expanding ring
+        const fxT = seg(t, 1.88, 2.24);
+        if (fxT < 1) {
+          const fxOp = Math.sin(fxT * Math.PI);
+          ctx.save();
+          ctx.globalAlpha = fxOp;
+          ctx.strokeStyle = darkTheme ? "#FFFFFF" : "#0A0A0A";
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(20, -54);
+          ctx.lineTo(54, -36);
+          ctx.stroke();
+
+          ctx.strokeStyle = COBALT;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(44, -42, lerp(4, 28, easeOutCubic(fxT)), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Sparks
+      const sparkT = seg(t, 1.88, 2.52);
+      if (sparkT > 0 && sparkT < 1) {
+        const e = easeOutCubic(sparkT);
+        const op = 1 - easeInCubic(sparkT);
+        for (const sp of SPARKS) {
+          const sx = 54 + sp.vx * e;
+          const sy = -22 + sp.vy * e + 42 * sparkT * sparkT;
+          const sc = 1 - 0.5 * sparkT;
+          ctx.save();
+          ctx.globalAlpha = op;
+          ctx.translate(sx, sy);
+          ctx.rotate((sp.rot * e * Math.PI) / 180);
+          ctx.scale(sc, sc);
+          ctx.fillStyle = sp.type === "ink" ? INK : sp.type === "ok" ? EMERALD : COBALT;
+          ctx.fillRect(-sp.size / 2, -sp.size / 2, sp.size, sp.size);
+          ctx.restore();
+        }
+      }
+
+      ctx.restore(); // end rxGroup
+
+      // 3. "laced!" slides in from right
+      const lacedGlobalT = easeOutExpo(seg(t, 2.28, 2.98));
+      const lacedGlobalX = lerp(LACED_FINAL_X + 560, LACED_FINAL_X, lacedGlobalT);
+      if (t >= 2.26) {
+        ctx.save();
+        ctx.translate(lacedGlobalX, 0);
+        ctx.globalAlpha = loopOut;
+        LACED_WORD.list.forEach((item, idx) => {
+          const delay = idx * 0.025;
+          const lt = easeOutBack(seg(t, 2.30 + delay, 2.88 + delay));
+          const extraX = lerp(38 * (idx + 1) * 0.25, 0, clamp01(lt));
+          ctx.save();
+          ctx.translate(item.x + extraX, 0);
+          if (item.ch === "!") {
+            const popT = seg(t, 2.75, 3.15);
+            const sy = popT <= 0 ? 1 : 1 + 0.14 * Math.sin(popT * Math.PI);
+            ctx.scale(1, sy);
+            ctx.fillStyle = EMERALD;
+          } else {
+            ctx.fillStyle = INK;
+          }
+          ctx.fill(PATHS[item.ch], "evenodd");
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      // 4. Emerald underline under Placed!
+      const ulT = easeOutExpo(seg(t, 2.85, 3.35));
+      if (ulT > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = 0.9 * loopOut;
+        ctx.fillStyle = EMERALD;
+        const uw = 382 * ulT;
+        ctx.beginPath();
+        ctx.roundRect(-191, 18, uw, 5, 2.5);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore(); // end world transform
+
+      // UI Readouts
+      const phaseLabel = document.getElementById("phaseLabel");
+      if (t < 0.90) phaseLabel.textContent = "01 · Rx Extends from R";
+      else if (t < 1.50) phaseLabel.textContent = "02 · ResumeRx";
+      else if (t < 2.25) phaseLabel.textContent = "03 · Resume Slides · x Breaks → P";
+      else if (t < 3.05) phaseLabel.textContent = "04 · laced! Slides Right";
+      else phaseLabel.textContent = "05 · Placed!";
+
+      document.getElementById("scrubber").value = t.toFixed(2);
+      document.getElementById("timeLabel").textContent = `${t.toFixed(2)}s / ${DURATION.toFixed(2)}s`;
+    }
+
+    // Playback state
+    let playing = true;
+    let speed = 1;
+    let animTime = 0;
+    let lastTs = null;
+    let exporting = false;
+
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const speedSelect = document.getElementById("speedSelect");
+    const themeBtn = document.getElementById("themeBtn");
+    const scrubber = document.getElementById("scrubber");
+    const exportWebmBtn = document.getElementById("exportWebmBtn");
+    const exportSvgBtn = document.getElementById("exportSvgBtn");
+    const exportStatus = document.getElementById("exportStatus");
+
+    playBtn.addEventListener("click", () => {
+      if (exporting) return;
+      playing = !playing;
+      lastTs = null;
+      playBtn.textContent = playing ? "Pause" : "Play";
+    });
+
+    replayBtn.addEventListener("click", () => {
+      if (exporting) return;
+      animTime = 0;
+      playing = true;
+      lastTs = null;
+      playBtn.textContent = "Pause";
+      drawFrame(0);
+    });
+
+    speedSelect.addEventListener("change", () => {
+      speed = parseFloat(speedSelect.value) || 1;
+    });
+
+    themeBtn.addEventListener("click", () => {
+      darkTheme = !darkTheme;
+      themeBtn.textContent = darkTheme ? "Theme: Midnight Dark" : "Theme: Swiss Light";
+      drawFrame(animTime);
+    });
+
+    scrubber.addEventListener("input", () => {
+      if (exporting) return;
+      playing = false;
+      playBtn.textContent = "Play";
+      animTime = parseFloat(scrubber.value) || 0;
+      drawFrame(animTime);
+    });
+
+    // Export 1080p WebM at 60fps using MediaRecorder
+    exportWebmBtn.addEventListener("click", async () => {
+      if (exporting) return;
+      if (typeof canvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
+        exportStatus.textContent = "WebM recording is not supported in this browser — try Chrome or Edge.";
+        return;
+      }
+      exporting = true;
+      playing = false;
+      exportWebmBtn.disabled = true;
+      exportStatus.textContent = "Recording 1920×1080 @ 60fps (4.8s)...";
+
+      const stream = canvas.captureStream(60);
+      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+        ? "video/webm;codecs=vp9"
+        : "video/webm";
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12_000_000 });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "resumerx-to-placed-1080p.webm";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        exporting = false;
+        exportWebmBtn.disabled = false;
+        playing = true;
+        lastTs = null;
+        playBtn.textContent = "Pause";
+        exportStatus.textContent = "Exported resumerx-to-placed-1080p.webm (1920×1080 · 60fps).";
+      };
+
+      animTime = 0;
+      drawFrame(0);
+      recorder.start();
+      const startPerf = performance.now();
+
+      function recordStep(now) {
+        const elapsed = (now - startPerf) / 1000;
+        if (elapsed >= DURATION) {
+          drawFrame(DURATION - 0.001);
+          recorder.stop();
+          return;
+        }
+        animTime = elapsed;
+        drawFrame(animTime);
+        requestAnimationFrame(recordStep);
+      }
+      requestAnimationFrame(recordStep);
+    });
+
+    // Export standalone vector SVG snapshot/loop
+    exportSvgBtn.addEventListener("click", () => {
+      const bg = darkTheme ? "#0B0D12" : "#FFFFFF";
+      const ink = darkTheme ? "#F4F4F5" : "#0A0A0A";
+      const cobalt = darkTheme ? "#5B84FF" : "#2B56D2";
+      const emerald = darkTheme ? "#34D399" : "#2E9E6B";
+      const resumePaths = RESUME_WORD.list.map(i => `<path d="${GLYPHS[i.ch].d}" fill="${ink}" fill-rule="evenodd" transform="translate(${i.x},0)"/>`).join("");
+      const lacedPaths = LACED_WORD.list.map(i => `<path d="${GLYPHS[i.ch].d}" fill="${i.ch === "!" ? emerald : ink}" fill-rule="evenodd" transform="translate(${i.x},0)"/>`).join("");
+
+      const svgDoc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-460 -165 920 270" width="1920" height="563" style="background:${bg}">
+  <style>
+    @keyframes resumeSlide { 0%,29%{transform:translate(${RESUME_START_X}px,0);opacity:1} 42%,100%{transform:translate(-860px,0);opacity:0} }
+    @keyframes rxAnchor { 0%,32%{transform:translate(${RX_START_X}px,0)} 46%,100%{transform:translate(${P_FINAL_X}px,0)} }
+    @keyframes legExtend { 0%,4%{stroke-dashoffset:74} 13%,39%{stroke-dashoffset:0;opacity:1} 40%,100%{opacity:0} }
+    @keyframes crossExtend { 0%,10%{stroke-dashoffset:48;opacity:0} 18%,39%{stroke-dashoffset:0;opacity:1} 40%,100%{opacity:0} }
+    @keyframes shardDrop { 0%,39%{opacity:0;transform:translate(0,0) rotate(0deg)} 40%{opacity:1} 54%,100%{opacity:0;transform:translate(36px,68px) rotate(32deg)} }
+    @keyframes lacedIn { 0%,47%{transform:translate(${LACED_FINAL_X + 560}px,0);opacity:0} 48%{opacity:1} 63%,100%{transform:translate(${LACED_FINAL_X}px,0);opacity:1} }
+    @keyframes pTint { 0%,40%{fill:${cobalt}} 52%,100%{fill:${ink}} }
+    @keyframes lineGrow { 0%,59%{transform:scaleX(0);opacity:0} 70%,100%{transform:scaleX(1);opacity:.9} }
+    #resume { animation: resumeSlide 4.8s cubic-bezier(.7,0,.84,0) infinite; }
+    #rx { animation: rxAnchor 4.8s cubic-bezier(.65,0,.35,1) infinite; }
+    #p { animation: pTint 4.8s ease infinite; }
+    #leg { stroke-dasharray:74; animation: legExtend 4.8s ease-out infinite; }
+    #cross { stroke-dasharray:48; animation: crossExtend 4.8s ease-out infinite; }
+    #shards { animation: shardDrop 4.8s ease-out infinite; transform-origin:62px -12px; }
+    #laced { animation: lacedIn 4.8s cubic-bezier(.16,1,.3,1) infinite; }
+    #ul { animation: lineGrow 4.8s cubic-bezier(.16,1,.3,1) infinite; transform-origin:-191px 20px; }
+  </style>
+  <rect id="ul" x="-191" y="18" width="382" height="5" rx="2.5" fill="${emerald}"/>
+  <g id="resume">${resumePaths}</g>
+  <g id="rx">
+    <path id="p" d="${GLYPHS.P.d}" fill-rule="evenodd"/>
+    <path id="leg" d="M34,-50 L80,8" fill="none" stroke="${cobalt}" stroke-width="16"/>
+    <path id="cross" d="M82,-28 L50,8" fill="none" stroke="${cobalt}" stroke-width="14.5"/>
+    <g id="shards">
+      <path d="M36,-47 L56,-22" fill="none" stroke="${cobalt}" stroke-width="16"/>
+      <path d="M56,-22 L80,8" fill="none" stroke="${cobalt}" stroke-width="15"/>
+      <path d="M82,-28 L50,8" fill="none" stroke="${cobalt}" stroke-width="14.5"/>
+    </g>
+  </g>
+  <g id="laced">${lacedPaths}</g>
+</svg>`;
+      const blob = new Blob([svgDoc], { type: "image/svg+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resumerx-to-placed.svg";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      exportStatus.textContent = "Downloaded standalone animated vector SVG (resumerx-to-placed.svg).";
+    });
+
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (playing && !exporting) {
+        animTime = (animTime + dt * speed) % DURATION;
+        drawFrame(animTime);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    drawFrame(0);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

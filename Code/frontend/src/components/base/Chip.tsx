@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from '@/utils/cn';
-import { Check, AlertCircle, X } from 'lucide-react';
+import { Check, AlertTriangle, X, HelpCircle } from 'lucide-react';
 import type { SkillStatus } from '@/types/schema';
 
 export interface ChipProps {
@@ -25,7 +25,7 @@ export const Chip: React.FC<ChipProps> = ({
     md: 'text-xs sm:text-sm px-3 py-1 gap-1.5',
   };
 
-  // 1. Skill tag: pill with accent-soft fill (#FDE4DF) and ink/coral text
+  // 1. Skill tag: pill with accent-soft fill (#E7EEFC) and ink text
   if (variant === 'skill') {
     return (
       <span
@@ -43,21 +43,29 @@ export const Chip: React.FC<ChipProps> = ({
 
   // 2. Status chips: always paired with icon, never color alone
   if (variant === 'status' && status) {
-    const statusConfig = {
+    const statusConfig: Record<
+      SkillStatus,
+      { bg: string; defaultIcon: React.ReactNode; label: string }
+    > = {
       matched: {
-        bg: 'bg-emerald-50 text-ok border border-emerald-200',
-        defaultIcon: <Check className="w-3.5 h-3.5 stroke-[2.5]" />,
+        bg: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+        defaultIcon: <Check className="w-3.5 h-3.5 stroke-[2.25]" aria-hidden="true" />,
         label: 'Matched',
       },
       weak: {
-        bg: 'bg-amber-50 text-warn border border-amber-200',
-        defaultIcon: <AlertCircle className="w-3.5 h-3.5 stroke-[2.5]" />,
+        bg: 'bg-amber-50 text-amber-900 border border-amber-200',
+        defaultIcon: <AlertTriangle className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />,
         label: 'Weak Evidence',
       },
       missing: {
-        bg: 'bg-rose-50 text-bad border border-rose-200',
-        defaultIcon: <X className="w-3.5 h-3.5 stroke-[2.5]" />,
+        bg: 'bg-rose-50 text-rose-800 border border-rose-200',
+        defaultIcon: <X className="w-3.5 h-3.5 stroke-[2.25]" aria-hidden="true" />,
         label: 'Missing',
+      },
+      unrecognised: {
+        bg: 'bg-surface text-ink-muted border border-rule',
+        defaultIcon: <HelpCircle className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />,
+        label: 'Unrecognised',
       },
     };
 
@@ -82,7 +90,7 @@ export const Chip: React.FC<ChipProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center font-medium rounded-full bg-mist border border-rule text-muted select-none',
+        'inline-flex items-center font-medium rounded-full bg-surface border border-rule text-ink-muted select-none',
         sizeStyles[size],
         className
       )}

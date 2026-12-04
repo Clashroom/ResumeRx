@@ -1,9 +1,9 @@
 /**
  * ResumeRx Core TypeScript Data Contracts
- * Defined per Section 5 & 6 of Implementation Plan and Frontend Design Doc.
+ * Aligned with backend pipeline schemas & Frontend Guide v1.
  */
 
-export type SkillStatus = 'matched' | 'weak' | 'missing';
+export type SkillStatus = 'matched' | 'weak' | 'missing' | 'unrecognised';
 export type SkillImportance = 'essential' | 'preferred';
 export type SkillSeverity = 'high' | 'medium' | 'low';
 
@@ -16,6 +16,7 @@ export interface SkillGap {
   resume_evidence: string;
   severity: SkillSeverity;
   learnability: string; // e.g. "8 hours", "2 weeks"
+  confidence?: 'high' | 'low';
 }
 
 export interface GapReport {
@@ -23,6 +24,7 @@ export interface GapReport {
   essential_match_score?: number;
   preferred_match_score?: number;
   skills: SkillGap[];
+  unrecognised_skills?: string[];
 }
 
 export interface CritiqueItem {
@@ -40,11 +42,14 @@ export interface Resource {
   id?: string;
   skill: string;
   title: string;
+  provider?: string;
   url: string;
-  format: 'video' | 'doc' | 'course' | 'interactive' | string;
+  format: 'video' | 'doc' | 'course' | 'practice' | 'interactive' | string;
   level: 'beginner' | 'intermediate' | 'advanced' | string;
   estimated_hours: number | string;
   is_free: boolean;
+  last_verified?: string;
+  description?: string;
 }
 
 export interface ResumeDiff {
@@ -77,7 +82,8 @@ export interface FinalReport {
   company?: string;
   score_before: number;
   score_after: number;
-  verdict: string; // e.g. "Strong Match!", "Promising", "Needs Attention"
+  verdict: string;
+  confidence_note?: string;
   created_at: string;
   gap_report: GapReport;
   critique: Critique;
@@ -116,4 +122,15 @@ export interface AgentEvent {
   message?: string;
   timestamp: string;
   report_id?: string;
+}
+
+export interface AnalyzeDraft {
+  resumeMode: 'file' | 'text';
+  resumeFileName?: string;
+  resumeText: string;
+  jdMode: 'paste' | 'screenshots' | 'pdf';
+  jdText: string;
+  jdUrl?: string;
+  ocrConfidence?: number;
+  maskPii: boolean;
 }

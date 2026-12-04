@@ -1,37 +1,48 @@
 /**
  * Modern Swiss Design Tokens
- * Sampled from the reference design and official Frontend Design Doc.
+ * Sampled from the finished Hero and aligned with ResumeRx Frontend Guide (Draft v1).
  */
 export const TOKENS = {
   colors: {
-    ink: '#0A0A0A',          // Text, primary button
+    ink: '#0A0A0A',          // Primary text, black pill CTA
+    inkMuted: '#4B5563',     // Secondary body text (WCAG AA+ on white)
     paper: '#FFFFFF',        // Page background
+    surface: '#F4F5F7',      // Subtle panels, input backgrounds
     mist: '#F5F5F4',         // Subtle surfaces, table stripes
-    rule: '#E5E5E3',         // Hairlines, dividers
-    muted: '#6B6B6B',        // Secondary text
-    accent: '#F4503E',       // Brand, links, key highlights (Coral)
-    accentSoft: '#FDE4DF',   // Tags, soft fills
-    ok: '#2E9E6B',           // Matched skill, strong score (Green)
-    warn: '#E8A317',         // Weak evidence (Amber)
-    bad: '#D93636',          // Missing skill, errors (Red)
+    rule: '#E5E7EB',         // Hairlines, borders, dividers
+    muted: '#6B6B6B',        // Tertiary metadata / captions
+    accent: '#2B56D2',       // Brand cobalt blue ("Rx", primary links/CTAs)
+    accentSoft: '#E7EEFC',   // Soft skill chips, hover tints
+    brandShape: '#6E87CB',   // Periwinkle decorative shapes only (never text)
+    ok: '#2E9E6B',           // Matched skill, strong score
+    warn: '#D98A00',         // Weak evidence, partial match
+    bad: '#D64545',          // Missing skill, errors
   },
   typography: {
     fontSans: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
     fontDisplay: "'Inter Tight', 'Inter', system-ui, sans-serif",
     scale: {
-      heroDisplay: { size: 'clamp(3rem, 6vw, 4.5rem)', weight: 700, lineHeight: 0.95 },
-      h1: { size: '2.5rem', weight: 700, lineHeight: 1.1 },
-      h2: { size: '1.5rem', weight: 600, lineHeight: 1.2 },
-      body: { size: '1rem', weight: 400, lineHeight: 1.5 },
-      caption: { size: '0.8125rem', weight: 500, letterSpacing: '0.04em' },
+      heroDisplay: { size: 'clamp(3rem, 6vw, 4.5rem)', weight: 800, lineHeight: 1.0 },
+      h1: { size: 'clamp(2rem, 4vw, 3.25rem)', weight: 700, lineHeight: 1.08 },
+      h2: { size: 'clamp(1.625rem, 3vw, 2.5rem)', weight: 700, lineHeight: 1.14 },
+      h3: { size: '1.375rem', weight: 600, lineHeight: 1.25 },
+      bodyLarge: { size: '1.125rem', weight: 400, lineHeight: 1.55 },
+      body: { size: '1rem', weight: 400, lineHeight: 1.55 },
+      small: { size: '0.875rem', weight: 500, lineHeight: 1.45 },
+      label: { size: '0.75rem', weight: 600, letterSpacing: '0.06em' },
     },
   },
   layout: {
-    maxWidth: '1200px',
+    maxWidth: '1280px',
     gridColumns: 12,
     gutter: '24px',
     spacingUnit: '8px',
   },
+  scoreBands: [
+    { min: 80, max: 100, label: 'Strong Match', tone: 'ok' as const },
+    { min: 60, max: 79, label: 'Promising Fit', tone: 'warn' as const },
+    { min: 0, max: 59, label: 'Needs Attention', tone: 'bad' as const },
+  ],
 } as const;
 
 export type DesignTokens = typeof TOKENS;

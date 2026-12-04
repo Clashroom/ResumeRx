@@ -25,8 +25,8 @@ export const Button: React.FC<ButtonProps> = ({
   const variantStyles = {
     // Primary: Black pill with white text
     primary: 'bg-ink text-paper hover:bg-neutral-800 shadow-sm',
-    // Hero CTA: Accent coral pill with white text
-    hero: 'bg-accent text-paper hover:bg-[#e04534] shadow-sm',
+    // Hero CTA: Accent blue pill with white text
+    hero: 'bg-accent text-paper hover:bg-[#2246B0] shadow-sm',
     // Secondary: Hairline border with dark text
     secondary: 'border border-rule text-ink bg-paper hover:bg-mist hover:border-neutral-400',
     // Ghost: Subtle hover surface
