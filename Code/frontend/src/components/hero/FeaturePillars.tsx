@@ -6,7 +6,7 @@ export const FeaturePillars: React.FC = () => {
   const { bottomPillars } = SITE_CONTENT.home;
 
   const renderIcon = (name: string) => {
-    const iconProps = { className: 'w-7 h-7 text-ink stroke-[1.5]' };
+    const iconProps = { className: 'w-7 h-7 text-ink stroke-[1.5]', 'aria-hidden': true as const };
     switch (name) {
       case 'BarChart3':
       case 'BarChart2':
@@ -40,8 +40,8 @@ export const FeaturePillars: React.FC = () => {
 
   return (
     <div className="w-full py-4 sm:py-5">
-      <div className="w-full lg:w-auto lg:ml-[92px] lg:mr-6  bg-paper px-5 sm:px-7 py-4 sm:py-5">
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x divide-neutral-200/90">
+      <div className="w-full pl-20 pr-5 sm:pl-24 sm:pr-6 lg:pl-28 bg-paper py-4 sm:py-5">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x divide-rule">
           {bottomPillars.map((pillar, idx) => (
             <div
               key={pillar.id}
@@ -57,10 +57,10 @@ export const FeaturePillars: React.FC = () => {
                 {renderIcon(pillar.iconName)}
               </div>
               <div>
-                <h2 className="text-[13.5px] font-bold text-ink leading-tight tracking-tight">
+                <p className="text-[13.5px] font-bold text-ink leading-tight tracking-tight">
                   {pillar.title}
-                </h2>
-                <p className="text-[11.5px] text-muted mt-0.5 leading-snug">
+                </p>
+                <p className="text-xs text-ink-muted mt-0.5 leading-snug">
                   {pillar.subtitle}
                 </p>
               </div>

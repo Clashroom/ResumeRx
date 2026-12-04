@@ -38,7 +38,7 @@ export const MOCK_AGENT_EVENTS: Omit<AgentEvent, 'job_id'>[] = [
   {
     agent: 'gap_analyzer',
     status: 'done',
-    message: 'Match score calculated: 81% (identified 2 weak skills, 1 missing)',
+    message: 'Match score calculated: 81% (identified 3 weak skills, 1 missing)',
     timestamp: '2026-11-15T10:00:08.000Z',
   },
   {

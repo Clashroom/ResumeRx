@@ -8,25 +8,65 @@ import React from 'react';
 export const HeroGraphic: React.FC = () => {
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden z-[5] select-none"
+      className="pointer-events-none absolute top-0 inset-x-0 h-[660px] overflow-hidden z-[5] select-none no-print"
       aria-hidden="true"
     >
       <svg
-        className="absolute inset-0 w-full h-full"
-        viewBox="0 0 1440 810"
-        preserveAspectRatio="none"
+        className="w-full h-full"
+        viewBox="0 0 1440 660"
+        preserveAspectRatio="xMaxYMin slice"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* 1. Top-right diagonal ribbon sweeping down behind the hero cards */}
-        <polygon
-          points="1230,0 1440,0 1440,125 1070,610 895,505"
+        {/* Top-right diagonal capsule sweeping smoothly behind navbar hairline & hero cards */}
+        <path
+          d="M 1270 -20 L 1480 -20 L 1480 120 L 1142 566 A 92 92 0 0 1 996 454 Z"
           fill="#6E87CB"
         />
+      </svg>
+    </div>
+  );
+};
 
-        {/* 2. Bottom-right curved blue accent — sits below/behind the taller rectangular bottom bar */}
+export const HeroBottomRightAccent: React.FC = () => {
+  return (
+    <div
+      className="pointer-events-none absolute bottom-0 right-0 w-44 h-44 sm:w-56 sm:h-56 overflow-hidden z-[5] select-none no-print"
+      aria-hidden="true"
+    >
+      <svg
+        className="w-full h-full"
+        viewBox="0 0 240 240"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="240" cy="240" r="215" fill="#6E87CB" />
+      </svg>
+    </div>
+  );
+};
+
+/**
+ * Foreground bottom-left blue semi-circle (z-20):
+ * Centered vertically on the Hero bottom seam (`translate-y-1/2`) so it flows
+ * seamlessly over the FeaturePillars bar and down into the section below.
+ */
+export const HeroBottomLeftAccent: React.FC = () => {
+  return (
+    <div
+      className="pointer-events-none absolute bottom-0 left-0 translate-y-1/2 z-20 select-none no-print"
+      aria-hidden="true"
+    >
+      <svg
+        width="112"
+        height="224"
+        viewBox="0 0 112 224"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="block w-14 h-28 sm:w-[84px] sm:h-[168px] lg:w-[96px] lg:h-[192px]"
+      >
         <path
-          d="M 1228 810 C 1264 692, 1340 582, 1440 530 L 1440 810 Z"
+          d="M 0 0 A 112 112 0 0 1 0 224 Z"
           fill="#6E87CB"
         />
       </svg>
@@ -35,27 +75,48 @@ export const HeroGraphic: React.FC = () => {
 };
 
 /**
- * Foreground bottom-left blue quarter-circle (z-20):
- * Layered cleanly ON TOP OF the taller rectangular bottom feature bar.
+ * Reusable Swiss abstract blue background shapes for inner pages (`Shell`)
+ * matching the Hero section's exact `#6E87CB` color and geometric variety.
  */
-export const HeroBottomLeftAccent: React.FC = () => {
+export const PageBackdropShapes: React.FC<{ subtle?: boolean }> = ({ subtle = false }) => {
   return (
     <div
-      className="pointer-events-none absolute bottom-0 left-0 z-20 select-none"
+      className={`pointer-events-none fixed inset-0 overflow-hidden z-0 select-none no-print ${
+        subtle ? 'opacity-15' : 'opacity-20'
+      }`}
       aria-hidden="true"
     >
+      {/* Top-right rounded diagonal capsule */}
       <svg
-        width="142"
-        height="148"
-        viewBox="0 0 142 148"
+        className="absolute top-0 right-0 w-64 h-64 sm:w-[340px] sm:h-[340px] lg:w-[400px] lg:h-[400px]"
+        viewBox="0 0 400 400"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="block w-24 h-24 sm:w-[138px] sm:h-[144px]"
       >
         <path
-          d="M 0 0 C 80 14, 136 70, 132 148 L 0 148 Z"
+          d="M 248 -20 L 420 -20 L 420 105 L 182 346 A 64 64 0 0 1 88 260 Z"
           fill="#6E87CB"
         />
+      </svg>
+
+      {/* Bottom-right rounded corner quarter-circle */}
+      <svg
+        className="absolute bottom-0 right-0 w-36 h-36 sm:w-52 sm:h-52 lg:w-60 lg:h-60"
+        viewBox="0 0 240 240"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="240" cy="240" r="215" fill="#6E87CB" />
+      </svg>
+
+      {/* Left-edge generously rounded capsule tab (no pointy corners) */}
+      <svg
+        className="hidden lg:block absolute left-0 top-[56%] -translate-y-1/2 w-14 h-44"
+        viewBox="0 0 56 176"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect x="-64" y="0" width="120" height="176" rx="60" fill="#6E87CB" />
       </svg>
     </div>
   );

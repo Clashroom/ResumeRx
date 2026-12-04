@@ -48,6 +48,7 @@ interface AnimatedTabsProps<T extends string> {
   activeTab: T;
   onChange: (id: T) => void;
   layoutId: string;
+  ariaLabel?: string;
   className?: string;
 }
 
@@ -56,29 +57,46 @@ export function AnimatedTabs<T extends string>({
   activeTab,
   onChange,
   layoutId,
+  ariaLabel = 'Filter options',
   className,
 }: AnimatedTabsProps<T>) {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabs.length - 1;
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      onChange(tabs[nextIdx].id);
+      const tabButtons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      tabButtons?.[nextIdx]?.focus();
+    }
+  };
+
   return (
     <div
       role="tablist"
+      aria-label={ariaLabel}
       className={cn(
         'inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-surface shrink-0',
         className
       )}
     >
-      {tabs.map((tab) => {
+      {tabs.map((tab, idx) => {
         const isActive = tab.id === activeTab;
         return (
           <button
             key={tab.id}
             role="tab"
             type="button"
+            tabIndex={isActive ? 0 : -1}
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            style={isActive ? { backgroundColor: '#0A0A0A', color: '#FFFFFF' } : undefined}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              'relative px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink',
+              'relative min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1',
               isActive ? 'bg-ink text-paper' : 'text-ink-muted hover:text-ink'
             )}
           >

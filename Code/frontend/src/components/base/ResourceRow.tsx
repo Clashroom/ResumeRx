@@ -43,8 +43,8 @@ export const ResourceRow: React.FC<ResourceRowProps> = ({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-paper',
-        'hover:bg-accent-soft/45 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink',
+        'group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-paper border border-rule break-inside-avoid',
+        'hover:bg-accent-soft/45 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
         className
       )}
     >
@@ -89,7 +89,8 @@ export const ResourceRow: React.FC<ResourceRowProps> = ({
 
       <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent shrink-0 sm:pl-4">
         <span>Open</span>
-        <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        <span className="sr-only"> (opens in new tab)</span>
+        <ArrowUpRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
       </span>
     </a>
   );

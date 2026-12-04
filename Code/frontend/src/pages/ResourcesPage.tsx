@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Search, BookOpen } from 'lucide-react';
+import { Search, BookOpen, X } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import { ResourceRow } from '@/components/base/ResourceRow';
 import { EmptyState } from '@/components/base/EmptyState';
@@ -15,17 +15,35 @@ export const ResourcesPage: React.FC = () => {
   const { resourcesPage } = SITE_CONTENT;
 
   const [query, setQuery] = useState('');
-  const [selectedSkill, setSelectedSkill] = useState<string>(
-    routeSkill ? decodeURIComponent(routeSkill) : 'All'
-  );
+  const [skillOverride, setSkillOverride] = useState<{ route?: string; skill: string } | null>(null);
+  const canonicalRouteSkill = useMemo(() => {
+    if (!routeSkill) return 'All';
+    const decoded = decodeURIComponent(routeSkill);
+    const target = decoded.toLowerCase();
+    return (
+      RESOURCE_SKILLS.find((s) => {
+        const lower = s.toLowerCase();
+        return lower === target || target.includes(lower) || lower.includes(target);
+      }) ?? 'All'
+    );
+  }, [routeSkill]);
+
+  const selectedSkill =
+    skillOverride && skillOverride.route === routeSkill
+      ? skillOverride.skill
+      : canonicalRouteSkill;
   const [formatFilter, setFormatFilter] = useState<'all' | 'doc' | 'video' | 'course' | 'practice'>('all');
-  const [levelFilter, setLevelFilter] = useState<'all' | 'beginner' | 'intermediate'>('all');
+  const [levelFilter, setLevelFilter] = useState<'all' | 'beginner' | 'intermediate' | 'advanced'>('all');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return CURATED_RESOURCES.filter((res) => {
-      if (selectedSkill !== 'All' && res.skill.toLowerCase() !== selectedSkill.toLowerCase()) {
-        return false;
+      if (selectedSkill !== 'All') {
+        const target = selectedSkill.toLowerCase();
+        const itemSkill = res.skill.toLowerCase();
+        if (itemSkill !== target && !target.includes(itemSkill) && !itemSkill.includes(target)) {
+          return false;
+        }
       }
       if (formatFilter !== 'all' && res.format !== formatFilter) return false;
       if (levelFilter !== 'all' && res.level !== levelFilter) return false;
@@ -49,7 +67,7 @@ export const ResourcesPage: React.FC = () => {
 
   const resetFilters = () => {
     setQuery('');
-    setSelectedSkill('All');
+    setSkillOverride({ route: routeSkill, skill: 'All' });
     setFormatFilter('all');
     setLevelFilter('all');
     if (routeSkill) navigate(ROUTES.RESOURCES);
@@ -59,9 +77,6 @@ export const ResourcesPage: React.FC = () => {
     <Shell>
       <PageTransition className="swiss-container py-12 max-w-6xl space-y-10">
         <div className="pb-8 hairline-b">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent block mb-2">
-            {resourcesPage.eyebrow}
-          </span>
           <h1 className="text-3xl sm:text-4xl font-display font-bold text-ink">
             {resourcesPage.title}
           </h1>
@@ -81,16 +96,26 @@ export const ResourcesPage: React.FC = () => {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={resourcesPage.searchPlaceholder}
                 aria-label="Search free learning resources"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent"
+                className="min-h-[44px] w-full pl-10 pr-12 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent"
               />
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-muted hover:text-ink absolute right-1 top-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
 
             <div className="md:col-span-6 flex flex-wrap items-center gap-3 md:justify-end">
               <select
                 value={selectedSkill}
-                onChange={(e) => setSelectedSkill(e.target.value)}
+                onChange={(e) => setSkillOverride({ route: routeSkill, skill: e.target.value })}
                 aria-label="Filter by skill"
-                className="px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+                className="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 <option value="All">All Skills ({RESOURCE_SKILLS.length})</option>
                 {RESOURCE_SKILLS.map((s) => (
@@ -102,27 +127,34 @@ export const ResourcesPage: React.FC = () => {
                 value={levelFilter}
                 onChange={(e) => setLevelFilter(e.target.value as typeof levelFilter)}
                 aria-label="Filter by difficulty level"
-                className="px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+                className="min-h-[44px] px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 <option value="all">All Levels</option>
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
               </select>
             </div>
           </div>
 
-          <AnimatedTabs
-            layoutId="resources-format-tabs"
-            activeTab={formatFilter}
-            onChange={setFormatFilter}
-            tabs={[
-              { id: 'all', label: 'All Formats' },
-              { id: 'doc', label: 'Documentation' },
-              { id: 'course', label: 'Courses' },
-              { id: 'video', label: 'Videos' },
-              { id: 'practice', label: 'Practice Labs' },
-            ]}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <AnimatedTabs
+              layoutId="resources-format-tabs"
+              ariaLabel="Filter by resource format"
+              activeTab={formatFilter}
+              onChange={setFormatFilter}
+              tabs={[
+                { id: 'all', label: 'All Formats' },
+                { id: 'doc', label: 'Documentation' },
+                { id: 'course', label: 'Courses' },
+                { id: 'video', label: 'Videos' },
+                { id: 'practice', label: 'Practice Labs' },
+              ]}
+            />
+            <p aria-live="polite" className="text-xs font-medium text-ink-muted tabular-nums">
+              Showing {filtered.length} {filtered.length === 1 ? 'resource' : 'resources'}
+            </p>
+          </div>
         </div>
 
         {/* Grouped Results */}

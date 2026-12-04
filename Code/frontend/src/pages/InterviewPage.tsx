@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, MessageSquare } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, MessageSquare } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import { Button } from '@/components/base/Button';
 import { Chip } from '@/components/base/Chip';
@@ -11,6 +11,7 @@ import { SWISS_EASE } from '@/utils/motion';
 import { SITE_CONTENT } from '@/config/content';
 import { ROUTES } from '@/config/routes';
 import { api } from '@/api';
+import { ReportExpiredPage } from '@/pages/SystemPages';
 import type { FinalReport } from '@/types/schema';
 import { cn } from '@/utils/cn';
 
@@ -23,12 +24,31 @@ export const InterviewPage: React.FC = () => {
   const { interview } = SITE_CONTENT;
 
   const [report, setReport] = useState<FinalReport | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadExpired, setLoadExpired] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [tab, setTab] = useState<QuestionTab>('all');
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    api.getReport(reportId).then(setReport).catch(() => {});
-  }, [reportId]);
+    let active = true;
+    api
+      .getReport(reportId)
+      .then((data) => {
+        if (!active) return;
+        setReport(data);
+        setLoadError(null);
+      })
+      .catch((err) => {
+        if (!active) return;
+        const status = (err as { status?: number })?.status;
+        setLoadExpired(status === 404 || status === 410);
+        setLoadError(err instanceof Error ? err.message : 'Could not load interview questions.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [reportId, reloadKey]);
 
   const questions = useMemo(() => report?.interview_questions ?? [], [report]);
   const filtered = useMemo(() => {
@@ -46,19 +66,21 @@ export const InterviewPage: React.FC = () => {
     [questions]
   );
 
+  if (loadExpired) {
+    return <ReportExpiredPage />;
+  }
+
   return (
     <Shell minimalNav backTo={ROUTES.REPORT(reportId)} backLabel="Back to Report">
       <PageTransition className="swiss-container py-10 max-w-4xl">
         <div className="mb-8 pb-6 hairline-b">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent block mb-2">
-            Targeted Preparation
-          </span>
           <h1 className="text-3xl font-display font-bold text-ink">{interview.pageTitle}</h1>
           <p className="text-ink-muted text-sm sm:text-base mt-1.5">{interview.pageSubtitle}</p>
 
           <div className="mt-5">
             <AnimatedTabs
               layoutId="interview-category-tabs"
+              ariaLabel="Question category filter"
               activeTab={tab}
               onChange={setTab}
               tabs={[
@@ -71,8 +93,23 @@ export const InterviewPage: React.FC = () => {
           </div>
         </div>
 
-        {!report ? (
-          <div className="h-48 rounded-2xl bg-surface" />
+        {loadError ? (
+          <EmptyState
+            icon={<AlertTriangle className="w-5 h-5 text-warn" aria-hidden="true" />}
+            title="Could not load interview questions"
+            description={loadError}
+            actionLabel="Retry"
+            onAction={() => {
+              setLoadError(null);
+              setReloadKey((k) => k + 1);
+            }}
+          />
+        ) : !report ? (
+          <div
+            className="h-48 rounded-2xl bg-surface animate-pulse motion-reduce:animate-none"
+            role="status"
+            aria-label="Loading interview questions"
+          />
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={<MessageSquare className="w-5 h-5" aria-hidden="true" />}
@@ -110,12 +147,18 @@ export const InterviewPage: React.FC = () => {
                   <button
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`interview-hint-${q.id}`}
                     onClick={() => setOpenHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-accent hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
-                    <span>{isOpen ? 'Hide Answer Hint' : 'Show Answer Hint'}</span>
+                    <span>
+                      {isOpen ? interview.questionCard.hideHint : interview.questionCard.showHint}
+                    </span>
                     <ChevronDown
-                      className={cn('w-3.5 h-3.5 transition-transform duration-150', isOpen && 'rotate-180')}
+                      className={cn(
+                        'w-3.5 h-3.5 transition-transform duration-150 motion-reduce:transition-none',
+                        isOpen && 'rotate-180'
+                      )}
                       aria-hidden="true"
                     />
                   </button>
@@ -123,6 +166,7 @@ export const InterviewPage: React.FC = () => {
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
+                        id={`interview-hint-${q.id}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -143,8 +187,9 @@ export const InterviewPage: React.FC = () => {
         )}
 
         <div className="mt-8">
-          <Button variant="secondary" onClick={() => navigate(ROUTES.REPORT(reportId))}>
-            {interview.backToReport}
+          <Button variant="secondary" size="md" onClick={() => navigate(ROUTES.REPORT(reportId))}>
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>{interview.backToReport.replace(/^[←→\s]+|[←→\s]+$/g, '')}</span>
           </Button>
         </div>
       </PageTransition>

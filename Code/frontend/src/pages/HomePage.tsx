@@ -1,15 +1,20 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shell } from '@/components/layout/Shell';
+import { useReducedMotion } from 'motion/react';
 import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
 import ArrowFillButton from '@/components/ui/arrow-fill-button';
 import { HeroPreviewCard } from '@/components/hero/HeroPreviewCard';
 import { FeaturePillars } from '@/components/hero/FeaturePillars';
-import { HeroGraphic, HeroBottomLeftAccent } from '@/components/hero/HeroGraphic';
-import { LandingSections } from '@/components/landing/LandingSections';
-import PatternWaves from '@/components/ui/PatternWaves';
+import { HeroGraphic, HeroBottomLeftAccent, HeroBottomRightAccent } from '@/components/hero/HeroGraphic';
+import TechText from '@/components/ui/TechText';
 import { SITE_CONTENT } from '@/config/content';
 import { ROUTES } from '@/config/routes';
+
+const PatternWaves = lazy(() => import('@/components/ui/PatternWaves'));
+const LandingSections = lazy(() =>
+  import('@/components/landing/LandingSections').then((m) => ({ default: m.LandingSections }))
+);
 
 const GitHubCircleIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -19,47 +24,59 @@ const GitHubCircleIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { home } = SITE_CONTENT;
 
   return (
-    <Shell showNav={false}>
-      {/* First-Viewport Hero Container: houses flat blue shapes (z-0), Navbar (z-20), Hero Grid & Bottom Strip (z-10) */}
-      <div className="relative min-h-screen flex flex-col justify-between bg-paper overflow-hidden">
-        {/* Flat Modern Swiss Blue Background Shapes */}
-        <HeroGraphic />
+    <div className="min-h-screen flex flex-col bg-paper text-ink relative overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-ink focus:text-paper focus:text-sm focus:font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
+      >
+        Skip to main content
+      </a>
 
-        {/* Top Navbar (sits above the top-right blue band) */}
-        <Navbar />
+      {/* Top-right Swiss diagonal capsule spanning seamlessly behind Navbar & Hero */}
+      <HeroGraphic />
 
-        {/* Main Hero Grid (between Navbar topbar and bottom FeaturePillars) */}
-        <section className="relative flex-1 flex items-center py-4 sm:py-5 overflow-hidden">
+      {/* Top Navbar (no outer stacking context so bottom hairline sits behind HeroGraphic at z-[5]) */}
+      <Navbar />
+
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 flex flex-col focus:outline-none">
+        {/* First-Viewport Hero Content Container */}
+        <div className="relative z-20 min-h-[calc(100vh-84px)] flex flex-col justify-between overflow-x-clip">
+          <HeroBottomRightAccent />
+          {/* Main Hero Grid (between Navbar topbar and bottom FeaturePillars) */}
+          <section className="relative flex-1 flex items-center py-4 sm:py-5 overflow-hidden">
           {/* Interactive PatternWaves background behind hero text & preview cards, bounded between Navbar and FeaturePillars */}
           <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
-            <PatternWaves
-              preset="silk"
-              color="#7d9ceb"
-              backgroundColor="#ffffff"
-              fade="edges"
-              interactive
-              cursorSize={50}
-              cursorStrength={0.6}
-              pattern="dot"
-              wave="silk"
-              spacing={9}
-              markSize={0.65}
-              depth={1}
-              light={0}
-              shine={1.05}
-              contrast={1.4}
-              speed={0.75}
-              scale={1}
-              direction={20}
-              opacity={0.42}
-              fadeSize={0.6}
-              characters=".:-=+*#%@"
-              intro
-              paused={false}
-            />
+            <Suspense fallback={null}>
+              <PatternWaves
+                preset="silk"
+                color="#6E87CB"
+                backgroundColor="#ffffff"
+                fade="edges"
+                interactive
+                cursorSize={50}
+                cursorStrength={0.6}
+                pattern="dot"
+                wave="silk"
+                spacing={9}
+                markSize={0.65}
+                depth={1}
+                light={0}
+                shine={1.05}
+                contrast={1.4}
+                speed={0.75}
+                scale={1}
+                direction={20}
+                opacity={0.22}
+                fadeSize={0.6}
+                characters=".:-=+*#%@"
+                intro={!prefersReducedMotion}
+                paused={prefersReducedMotion}
+              />
+            </Suspense>
           </div>
 
           <div className="swiss-container relative z-10">
@@ -68,14 +85,60 @@ export const HomePage: React.FC = () => {
               {/* Left 7 Columns: Typographic Hero shifted upward & pulled inward */}
               <div className="lg:col-span-7 flex flex-col items-start pr-0 lg:pl-6 lg:pr-4 lg:-mt-0">
 
-                {/* Display Headline: Large ResumeRx over slightly smaller single-line tagline */}
-                <h1 className="font-display mb-4">
-                  <span className="block text-[50px] sm:text-[62px] lg:text-[68px] xl:text-[72px] font-extrabold tracking-[-0.035em] leading-[1.0] text-ink">
-                    {SITE_CONTENT.brand.namePrefix}
-                    <span className="text-accent">{SITE_CONTENT.brand.nameSuffix}</span>
+                {/* Display Headline: Animated TechText ResumeRx over blue-dot-separated tagline */}
+                <h1 className="font-display mb-4 w-full">
+                  <span className="sr-only">{SITE_CONTENT.brand.name} </span>
+                  <span className="hidden print:inline text-4xl font-bold text-ink">{SITE_CONTENT.brand.name}</span>
+                  <span className="block relative h-[88px] sm:h-[104px] lg:h-[114px] w-full -mt-2 -mb-1 print:hidden">
+                    <TechText
+                      decorative
+                      text={SITE_CONTENT.brand.name}
+                      fontFamily="'Inter Tight', 'Inter', system-ui, sans-serif"
+                      fontWeight={800}
+                      fontSize={74}
+                      letterSpacing={-0.035}
+                      color="#0A0A0A"
+                      accentColor="#2B56D2"
+                      accentFrom={SITE_CONTENT.brand.namePrefix.length}
+                      align="left"
+                      marginX={4}
+                      reveal="letter"
+                      dashLength={3}
+                      dashGap={2}
+                      specks={0}
+                      intro="none"
+                      introDuration={2}
+                      clickKick
+                      guides={false}
+                      reach={200}
+                      softness={0.7}
+                      lineStyle="dashed"
+                      strokeWidth={0.85}
+                      speed={1}
+                      bounce={0.4}
+                      selection={false}
+                      labels={false}
+                      labelFontSize={8}
+                      draggable
+                      sweep={false}
+                    />
                   </span>
-                  <span className="block text-[26px] sm:text-[34px] lg:text-[38px] xl:text-[40px] font-bold tracking-[-0.03em] leading-[1.14] text-ink mt-1.5 whitespace-normal lg:whitespace-nowrap">
-                    {home.hero.headline}
+                  <span className="inline-flex flex-wrap xl:flex-nowrap items-center text-[26px] sm:text-[34px] lg:text-[36px] xl:text-[40px] font-bold tracking-[-0.03em] leading-[1.14] text-ink mt-1">
+                    {home.hero.headlineParts.map((part, idx) => (
+                      <React.Fragment key={part}>
+                        {idx > 0 && (
+                          <>
+                            <span className="sr-only"> </span>
+                            <span
+                              className="inline-block w-[7px] h-[7px] sm:w-[8px] sm:h-[8px] rounded-full bg-accent mx-2.5 sm:mx-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only"> </span>
+                          </>
+                        )}
+                        <span className="whitespace-nowrap">{part}</span>
+                      </React.Fragment>
+                    ))}
                   </span>
                 </h1>
 
@@ -87,6 +150,7 @@ export const HomePage: React.FC = () => {
                 {/* Hero CTA Row: Primary & Secondary ArrowFillButton CTAs */}
                 <div className="flex flex-wrap items-center gap-3.5">
                   <ArrowFillButton
+                    variant="primary"
                     btnText={home.hero.primaryCta}
                     href={ROUTES.ANALYZE}
                     onClick={(e) => {
@@ -94,33 +158,15 @@ export const HomePage: React.FC = () => {
                       navigate(ROUTES.ANALYZE);
                     }}
                     aria-label={home.hero.primaryCtaAriaLabel}
-                    bgColor="#2B56D2"
-                    borderColor="#2B56D2"
-                    textColor="#FFFFFF"
-                    fillBgColor="#FFFFFF"
-                    fillTextColor="#2B56D2"
-                    hoverFillBgColor="#FFFFFF"
-                    hoverFillTextColor="#2B56D2"
-                    arrowColor="#2B56D2"
-                    hoverArrowColor="#2B56D2"
-                    className="shadow-sm hover:shadow-md transition-shadow"
                   />
 
                   <ArrowFillButton
+                    variant="secondary"
                     btnText={home.hero.githubCta}
                     href={home.hero.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={home.hero.githubCtaAriaLabel}
-                    bgColor="#FFFFFF"
-                    borderColor="#2B56D2"
-                    textColor="#2B56D2"
-                    fillBgColor="#2B56D2"
-                    fillTextColor="#FFFFFF"
-                    hoverFillBgColor="#2B56D2"
-                    hoverFillTextColor="#FFFFFF"
-                    arrowColor="#FFFFFF"
-                    hoverArrowColor="#FFFFFF"
                     circleIcon={GitHubCircleIcon}
                   />
                 </div>
@@ -135,18 +181,25 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Bottom 4-Column Rectangular Feature Bar — flush with bottom edge; sits OVER bottom-right blue (z-0) and UNDER bottom-left blue (z-20) */}
-        <div className="relative z-10 w-full bg-paper border-t border-neutral-200/90">
+        <div className="relative z-10 w-full bg-paper hairline-t">
           
             <FeaturePillars />
           
         </div>
 
-        {/* Bottom-left blue quarter-circle layered ON TOP OF the rectangular bar */}
+        {/* Bottom-left blue semi-circle layered ON TOP OF the rectangular bar and bridging into the next section */}
         <HeroBottomLeftAccent />
       </div>
 
       {/* Below the Fold: Redesigned Swiss Landing Sections (How it Works, Features, Trust, Resources, FAQ, Final CTA) */}
-      <LandingSections />
-    </Shell>
+      <Suspense fallback={null}>
+        <LandingSections />
+      </Suspense>
+      </main>
+
+      <div className="relative z-[5]">
+        <Footer />
+      </div>
+    </div>
   );
 };

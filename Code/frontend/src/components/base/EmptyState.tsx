@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from './Button';
+import ArrowFillButton from '@/components/ui/arrow-fill-button';
 import { cn } from '@/utils/cn';
 
 interface EmptyStateProps {
@@ -32,9 +32,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <h3 className="text-base font-bold text-ink">{title}</h3>
       <p className="text-sm text-ink-muted max-w-md">{description}</p>
       {actionLabel && onAction && (
-        <Button variant="secondary" size="sm" onClick={onAction} className="mt-1">
-          {actionLabel}
-        </Button>
+        <ArrowFillButton
+          variant="secondary"
+          size="sm"
+          btnText={actionLabel.replace(/\s*→\s*$/, '')}
+          onClick={onAction}
+          className="mt-1"
+        />
       )}
     </div>
   );

@@ -27,8 +27,9 @@ export const Accordion: React.FC<AccordionProps> = ({ items, className }) => {
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls={`accordion-panel-${item.id}`}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-lg"
+              className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
             >
               <span className="text-base font-semibold text-ink group-hover:text-accent transition-colors duration-150">
                 {item.question}
@@ -44,6 +45,7 @@ export const Accordion: React.FC<AccordionProps> = ({ items, className }) => {
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
+                  id={`accordion-panel-${item.id}`}
                   key="content"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}

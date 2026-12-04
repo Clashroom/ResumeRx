@@ -6,7 +6,8 @@ import {
   useEffect,
   useRef,
   useState,
-  type ComponentPropsWithoutRef,
+  type ButtonHTMLAttributes,
+  type AnchorHTMLAttributes,
   type ComponentType,
   type CSSProperties,
   type PointerEvent,
@@ -15,13 +16,75 @@ import {
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-const DEFAULT_HREF = "#";
 const COMPACT_LAYOUT_BREAKPOINT = 1280;
 const ANIMATION_DURATION_MS = 450;
+
+export type ArrowFillButtonVariant = "primary" | "secondary" | "dark" | "danger";
+
+const VARIANT_PALETTES: Record<
+  ArrowFillButtonVariant,
+  {
+    bgColor: string;
+    borderColor: string;
+    textColor: string;
+    fillBgColor: string;
+    fillTextColor: string;
+    hoverFillBgColor: string;
+    hoverFillTextColor: string;
+    arrowColor: string;
+    hoverArrowColor: string;
+  }
+> = {
+  primary: {
+    bgColor: "#2B56D2",
+    borderColor: "#2B56D2",
+    textColor: "#FFFFFF",
+    fillBgColor: "#FFFFFF",
+    fillTextColor: "#2B56D2",
+    hoverFillBgColor: "#FFFFFF",
+    hoverFillTextColor: "#2B56D2",
+    arrowColor: "#2B56D2",
+    hoverArrowColor: "#2B56D2",
+  },
+  secondary: {
+    bgColor: "#FFFFFF",
+    borderColor: "#2B56D2",
+    textColor: "#2B56D2",
+    fillBgColor: "#2B56D2",
+    fillTextColor: "#FFFFFF",
+    hoverFillBgColor: "#2B56D2",
+    hoverFillTextColor: "#FFFFFF",
+    arrowColor: "#FFFFFF",
+    hoverArrowColor: "#FFFFFF",
+  },
+  dark: {
+    bgColor: "#0A0A0A",
+    borderColor: "#0A0A0A",
+    textColor: "#FFFFFF",
+    fillBgColor: "#FFFFFF",
+    fillTextColor: "#0A0A0A",
+    hoverFillBgColor: "#FFFFFF",
+    hoverFillTextColor: "#0A0A0A",
+    arrowColor: "#0A0A0A",
+    hoverArrowColor: "#0A0A0A",
+  },
+  danger: {
+    bgColor: "#C82828",
+    borderColor: "#C82828",
+    textColor: "#FFFFFF",
+    fillBgColor: "#FFFFFF",
+    fillTextColor: "#C82828",
+    hoverFillBgColor: "#FFFFFF",
+    hoverFillTextColor: "#C82828",
+    arrowColor: "#C82828",
+    hoverArrowColor: "#C82828",
+  },
+};
 
 export interface ArrowFillButtonOwnProps {
   btnText?: string;
   href?: string;
+  variant?: ArrowFillButtonVariant;
   className?: string;
   size?: "sm" | "md" | "lg";
   leadingIcon?: ReactNode;
@@ -37,19 +100,24 @@ export interface ArrowFillButtonOwnProps {
   hoverArrowColor?: string;
   animationDuration?: number;
   fillOnHover?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit" | "reset";
 }
 
 export type ArrowFillButtonProps = ArrowFillButtonOwnProps &
-  Omit<ComponentPropsWithoutRef<"a">, keyof ArrowFillButtonOwnProps>;
+  Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement> & ButtonHTMLAttributes<HTMLButtonElement>,
+    keyof ArrowFillButtonOwnProps
+  >;
 
 const SIZE_CLASSES: Record<NonNullable<ArrowFillButtonOwnProps["size"]>, string> = {
-  sm: "h-[40px] pl-5 pr-[46px] text-[13.5px] [--icon-circle:30px] [--icon-right:5px]",
+  sm: "h-[44px] pl-5 pr-[48px] text-[13.5px] [--icon-circle:32px] [--icon-right:5px]",
   md: "h-[46px] pl-6 pr-[52px] text-[14px] [--icon-circle:34px] [--icon-right:6px]",
   lg: "h-[52px] pl-7 pr-[58px] text-[15px] [--icon-circle:38px] [--icon-right:7px]",
 };
 
 const TEXT_LAYER_PADDING: Record<NonNullable<ArrowFillButtonOwnProps["size"]>, string> = {
-  sm: "pl-5 pr-[46px]",
+  sm: "pl-5 pr-[48px]",
   md: "pl-6 pr-[52px]",
   lg: "pl-7 pr-[58px]",
 };
@@ -66,26 +134,29 @@ const DefaultArrowIcon: ComponentType<{ className?: string }> = ({ className }) 
 
 function ArrowFillButton({
   btnText = "Hover Me",
-  href = DEFAULT_HREF,
+  href,
+  variant = "primary",
   className = "",
   size = "md",
   leadingIcon,
   circleIcon: CircleIcon = DefaultArrowIcon,
 
-  bgColor = "#2B56D2",
+  bgColor,
   borderColor,
-  textColor = "#FFFFFF",
+  textColor,
 
-  fillBgColor = "#FFFFFF",
-  fillTextColor = "#2B56D2",
+  fillBgColor,
+  fillTextColor,
 
-  hoverFillBgColor = "#FFFFFF",
-  hoverFillTextColor = "#2B56D2",
+  hoverFillBgColor,
+  hoverFillTextColor,
 
   arrowColor,
   hoverArrowColor,
   animationDuration = ANIMATION_DURATION_MS,
   fillOnHover = true,
+  disabled = false,
+  type = "button",
 
   ...props
 }: ArrowFillButtonProps) {
@@ -93,6 +164,28 @@ function ArrowFillButton({
   const [isCompactLayout, setIsCompactLayout] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
   const releaseTimeoutRef = useRef<number | null>(null);
+
+  const isSoftDisabled =
+    props["aria-disabled"] === true || props["aria-disabled"] === "true";
+
+  const palette = VARIANT_PALETTES[variant];
+  const resolvedBg = isSoftDisabled ? "#E5E7EB" : (bgColor ?? palette.bgColor);
+  const resolvedBorder = isSoftDisabled
+    ? "#CBD5E1"
+    : (borderColor ?? bgColor ?? palette.borderColor);
+  const resolvedText = isSoftDisabled ? "#374151" : (textColor ?? palette.textColor);
+  const resolvedFillBg = isSoftDisabled
+    ? "#FFFFFF"
+    : (fillBgColor ?? palette.fillBgColor);
+  const resolvedFillText = isSoftDisabled
+    ? "#374151"
+    : (fillTextColor ?? palette.fillTextColor);
+  const resolvedHoverFillBg = hoverFillBgColor ?? palette.hoverFillBgColor;
+  const resolvedHoverFillText = hoverFillTextColor ?? palette.hoverFillTextColor;
+  const resolvedArrow = isSoftDisabled
+    ? "#374151"
+    : (arrowColor ?? fillTextColor ?? palette.arrowColor);
+  const resolvedHoverArrow = hoverArrowColor ?? hoverFillTextColor ?? palette.hoverArrowColor;
 
   const usesUtilityBackground =
     className.includes("bg-") ||
@@ -149,10 +242,10 @@ function ArrowFillButton({
     }, animationDuration);
   };
 
-  const handlePointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerDown?.(event);
+  const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
+    props.onPointerDown?.(event as PointerEvent<HTMLAnchorElement> & PointerEvent<HTMLButtonElement>);
 
-    if (!isCompactLayout || event.pointerType === "mouse") {
+    if (disabled || !isCompactLayout || event.pointerType === "mouse") {
       return;
     }
 
@@ -164,58 +257,53 @@ function ArrowFillButton({
     setIsPressed(true);
   };
 
-  const handlePointerUp = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerUp?.(event);
+  const handlePointerUp = (event: PointerEvent<HTMLElement>) => {
+    props.onPointerUp?.(event as PointerEvent<HTMLAnchorElement> & PointerEvent<HTMLButtonElement>);
 
-    if (!isCompactLayout || event.pointerType === "mouse") {
+    if (disabled || !isCompactLayout || event.pointerType === "mouse") {
       return;
     }
 
     clearPressedState();
   };
 
-  const handlePointerCancel = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerCancel?.(event);
+  const handlePointerCancel = (event: PointerEvent<HTMLElement>) => {
+    props.onPointerCancel?.(event as PointerEvent<HTMLAnchorElement> & PointerEvent<HTMLButtonElement>);
 
-    if (!isCompactLayout || event.pointerType === "mouse") {
+    if (disabled || !isCompactLayout || event.pointerType === "mouse") {
       return;
     }
 
     clearPressedState();
   };
 
-  const resolvedBorderColor = borderColor ?? bgColor;
+  const activeFillOnHover = fillOnHover && !disabled && !isSoftDisabled;
 
-  return (
-    <a
-      href={href}
-      {...props}
-      data-pressed={isPressed ? "true" : "false"}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
-      className={cn(
-        "group relative inline-flex w-fit min-w-fit max-w-none cursor-pointer items-center justify-center overflow-hidden rounded-full border-[1.5px] border-(--btn-border) whitespace-nowrap font-semibold leading-none [text-rendering:geometricPrecision] [--circle-inset-y:calc((100%-var(--icon-circle))/2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.98]",
-        SIZE_CLASSES[size],
-        !usesUtilityBackground && "bg-(--btn-bg)",
-        "text-(--btn-text)",
-        className
-      )}
-      style={
-        {
-          "--btn-bg": bgColor,
-          "--btn-border": resolvedBorderColor,
-          "--btn-text": textColor,
-          "--btn-fill-bg": fillBgColor,
-          "--btn-fill-text": fillTextColor,
-          "--btn-fill-bg-hover": hoverFillBgColor,
-          "--btn-fill-text-hover": hoverFillTextColor,
-          "--btn-arrow": arrowColor || fillTextColor,
-          "--btn-arrow-hover": hoverArrowColor || hoverFillTextColor,
-          visibility: isReady ? "visible" : "hidden",
-        } as CSSProperties & Record<string, string | number>
-      }
-    >
+  const sharedClassName = cn(
+    "group relative inline-flex w-fit min-w-fit max-w-none items-center justify-center overflow-hidden rounded-full border-[1.5px] border-(--btn-border) whitespace-nowrap font-semibold leading-none [text-rendering:geometricPrecision] [--circle-inset-y:calc((100%-var(--icon-circle))/2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+    disabled
+      ? "opacity-40 cursor-not-allowed pointer-events-none"
+      : "cursor-pointer active:scale-[0.98] motion-reduce:active:scale-100",
+    SIZE_CLASSES[size],
+    !usesUtilityBackground && "bg-(--btn-bg)",
+    "text-(--btn-text)",
+    className
+  );
+
+  const sharedStyle = {
+    "--btn-bg": resolvedBg,
+    "--btn-border": resolvedBorder,
+    "--btn-text": resolvedText,
+    "--btn-fill-bg": resolvedFillBg,
+    "--btn-fill-text": resolvedFillText,
+    "--btn-fill-bg-hover": resolvedHoverFillBg,
+    "--btn-fill-text-hover": resolvedHoverFillText,
+    "--btn-arrow": resolvedArrow,
+    "--btn-arrow-hover": resolvedHoverArrow,
+  } as CSSProperties & Record<string, string | number>;
+
+  const innerContent = (
+    <>
       <span className="relative z-1 inline-flex items-center gap-2 pb-px">
         {leadingIcon && (
           <span className="inline-flex shrink-0 items-center">{leadingIcon}</span>
@@ -228,8 +316,8 @@ function ArrowFillButton({
         className={cn(
           "pointer-events-none absolute z-2 rounded-full bg-(--btn-fill-bg) inset-[var(--circle-inset-y)_var(--icon-right)_var(--circle-inset-y)_calc(100%-var(--icon-right)-var(--icon-circle))]",
           isReady &&
-            fillOnHover &&
-            "transition-all duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:bg-(--btn-fill-bg-hover) group-hover:inset-0 group-data-[pressed=true]:bg-(--btn-fill-bg-hover) group-data-[pressed=true]:inset-0"
+            activeFillOnHover &&
+            "transition-[inset,background-color] duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:bg-(--btn-fill-bg-hover) group-hover:inset-0 group-data-[pressed=true]:bg-(--btn-fill-bg-hover) group-data-[pressed=true]:inset-0"
         )}
       />
 
@@ -239,8 +327,8 @@ function ArrowFillButton({
           "pointer-events-none absolute inset-0 z-2 flex items-center justify-center text-(--btn-fill-text) [clip-path:inset(var(--circle-inset-y)_var(--icon-right)_var(--circle-inset-y)_calc(100%-var(--icon-right)-var(--icon-circle)))]",
           TEXT_LAYER_PADDING[size],
           isReady &&
-            fillOnHover &&
-            "transition-all duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:text-(--btn-fill-text-hover) group-hover:[clip-path:inset(0_0_0_0)] group-data-[pressed=true]:text-(--btn-fill-text-hover) group-data-[pressed=true]:[clip-path:inset(0_0_0_0)]"
+            activeFillOnHover &&
+            "transition-[clip-path,color] duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:text-(--btn-fill-text-hover) group-hover:[clip-path:inset(0_0_0_0)] group-data-[pressed=true]:text-(--btn-fill-text-hover) group-data-[pressed=true]:[clip-path:inset(0_0_0_0)]"
         )}
       >
         <span className="relative z-1 inline-flex items-center gap-2 pb-px whitespace-nowrap">
@@ -255,7 +343,7 @@ function ArrowFillButton({
         className={cn(
           "pointer-events-none absolute right-[var(--icon-right)] top-1/2 z-3 inline-flex h-[var(--icon-circle)] w-[var(--icon-circle)] shrink-0 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-(--btn-fill-bg) text-(--btn-arrow)",
           isReady &&
-            fillOnHover &&
+            activeFillOnHover &&
             "transition-colors duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:bg-(--btn-fill-bg-hover) group-hover:text-(--btn-arrow-hover) group-data-[pressed=true]:bg-(--btn-fill-bg-hover) group-data-[pressed=true]:text-(--btn-arrow-hover)"
         )}
         style={{
@@ -269,7 +357,7 @@ function ArrowFillButton({
             "absolute left-1/2 top-1/2 translate-x-[-170%] -translate-y-1/2 origin-center scale-0 text-current",
             ARROW_SIZE_CLASSES[size],
             isReady &&
-              fillOnHover &&
+              activeFillOnHover &&
               "transition-transform duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 group-hover:scale-100 group-data-[pressed=true]:-translate-x-1/2 group-data-[pressed=true]:-translate-y-1/2 group-data-[pressed=true]:scale-100"
           )}
         />
@@ -279,12 +367,46 @@ function ArrowFillButton({
             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 origin-center text-current",
             ARROW_SIZE_CLASSES[size],
             isReady &&
-              fillOnHover &&
+              activeFillOnHover &&
               "transition-transform duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:translate-x-[70%] group-hover:-translate-y-1/2 group-hover:scale-0 group-data-[pressed=true]:translate-x-[70%] group-data-[pressed=true]:-translate-y-1/2 group-data-[pressed=true]:scale-0"
           )}
         />
       </span>
-    </a>
+    </>
+  );
+
+  if (href !== undefined) {
+    return (
+      <a
+        href={disabled ? undefined : href}
+        aria-disabled={disabled || undefined}
+        {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        data-pressed={isPressed ? "true" : "false"}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        className={sharedClassName}
+        style={sharedStyle}
+      >
+        {innerContent}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
+      data-pressed={isPressed ? "true" : "false"}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
+      className={sharedClassName}
+      style={sharedStyle}
+    >
+      {innerContent}
+    </button>
   );
 }
 

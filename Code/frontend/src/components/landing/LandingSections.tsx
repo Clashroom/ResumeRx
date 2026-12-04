@@ -26,13 +26,14 @@ export const LandingSections: React.FC = () => {
     switch (id) {
       case 'score':
         return (
-          <div data-ui="true" className="bg-paper rounded-2xl p-6 sm:p-7">
+          <div className="bg-paper rounded-2xl p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
               <span className="text-sm font-semibold text-ink">
                 Overall Match Score
               </span>
               <AnimatedTabs
                 layoutId="landing-score-toggle"
+                ariaLabel="Match score comparison"
                 activeTab={scoreView}
                 onChange={setScoreView}
                 tabs={[
@@ -73,7 +74,7 @@ export const LandingSections: React.FC = () => {
               <ScoreGauge score={displayedScore} size={76} strokeWidth={7} />
             </div>
 
-            <div className="grid grid-cols-2 gap-5 pt-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-5">
               <div>
                 <div className="flex items-center justify-between text-sm font-medium text-ink mb-2">
                   <span>Essential skills</span>
@@ -114,17 +115,17 @@ export const LandingSections: React.FC = () => {
 
       case 'gaps':
         return (
-          <div data-ui="true" className="bg-paper rounded-2xl p-6 sm:p-7 space-y-3">
+          <div className="bg-paper rounded-2xl p-6 sm:p-7 space-y-3">
             <div className="flex items-center justify-between pb-2">
               <span className="text-sm font-semibold text-ink">
                 Requirements and evidence
               </span>
               <Link
                 to={ROUTES.REPORT('demo-report-01')}
-                className="group text-sm font-semibold text-accent hover:underline inline-flex items-center gap-1"
+                className="group min-h-[44px] px-1 -my-2 text-sm font-semibold text-accent hover:underline inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>Inspect full report</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
               </Link>
             </div>
             {MOCK_FINAL_REPORT.gap_report.skills.slice(0, 3).map((item) => (
@@ -148,7 +149,7 @@ export const LandingSections: React.FC = () => {
         const diff = MOCK_FINAL_REPORT.diff[2];
         const flag = MOCK_FINAL_REPORT.honesty_flags?.[0];
         return (
-          <div data-ui="true" className="bg-paper rounded-2xl p-6 sm:p-7 space-y-4">
+          <div className="bg-paper rounded-2xl p-6 sm:p-7 space-y-4">
             <div className="p-4 rounded-xl bg-surface">
               <span className="text-sm font-semibold text-ink-muted block mb-1">
                 Before
@@ -166,7 +167,7 @@ export const LandingSections: React.FC = () => {
                 <AlertTriangle className="w-4 h-4 text-warn shrink-0 mt-0.5 stroke-[1.75]" aria-hidden="true" />
                 <div className="text-sm text-amber-950">
                   <span className="font-bold">Honesty Flag ({flag.skill}): </span>
-                  <span>{flag.message}</span>
+                  <span className="text-amber-900">{flag.message}</span>
                 </div>
               </div>
             )}
@@ -177,7 +178,7 @@ export const LandingSections: React.FC = () => {
       case 'roadmap':
       default:
         return (
-          <div data-ui="true" className="bg-paper rounded-2xl p-6 sm:p-7 space-y-3">
+          <div className="bg-paper rounded-2xl p-6 sm:p-7 space-y-3">
             <div className="flex items-center justify-between pb-2">
               <span className="text-sm font-semibold text-ink">
                 Vetted roadmap and interview hint
@@ -185,7 +186,7 @@ export const LandingSections: React.FC = () => {
               <span className="text-sm font-semibold text-emerald-800">Free links</span>
             </div>
             {CURATED_RESOURCES.slice(2, 4).map((res) => (
-              <ResourceRow key={res.id} resource={res} showSkillTag className="bg-surface p-3.5" />
+              <ResourceRow key={res.id} resource={res} showSkillTag className="border-0 bg-surface p-3.5" />
             ))}
             <div className="p-4 rounded-xl bg-surface">
               <p className="text-sm font-semibold text-ink">
@@ -201,10 +202,10 @@ export const LandingSections: React.FC = () => {
   };
 
   return (
-    <>
+    <div className="relative z-10 overflow-x-clip">
       {/* 1. How it Works — Narrative Ordered Swiss Columns */}
-      <section id="how-it-works" className="w-full bg-paper py-24 lg:py-28">
-        <div className="swiss-container">
+      <section id="how-it-works" className="relative w-full bg-paper py-24 lg:py-28 overflow-hidden">
+        <div className="swiss-container relative z-10">
           <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
             <div className="lg:col-span-6">
               <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.12]">
@@ -239,9 +240,30 @@ export const LandingSections: React.FC = () => {
         </div>
       </section>
 
+      {/* Seam Bridge: How it Works ↔ Features (rounded diagonal capsule with generous radius) */}
+      <div className="relative z-20 h-0 pointer-events-none select-none no-print" aria-hidden="true">
+        <svg
+          className="hidden sm:block absolute right-0 top-0 -translate-y-1/2 w-36 h-64 lg:w-52 lg:h-80"
+          viewBox="0 0 208 320"
+          fill="none"
+        >
+          <path d="M 208 16 C 118 16, 48 86, 48 176 C 48 242, 96 286, 162 280 L 228 272 L 228 16 Z" fill="#6E87CB" />
+        </svg>
+      </div>
+
       {/* 2. Features — 4 Alternating Product Preview Rows on Tonal Surface */}
-      <section id="features" className="w-full bg-surface py-24 lg:py-32">
-        <div className="swiss-container">
+      <section id="features" className="relative w-full bg-surface py-24 lg:py-32 overflow-hidden">
+        {/* Left-side generously rounded capsule tab */}
+        <svg
+          className="hidden xl:block pointer-events-none absolute left-0 top-[58%] -translate-y-1/2 w-14 h-72 select-none no-print"
+          viewBox="0 0 56 288"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="-64" y="0" width="120" height="288" rx="60" fill="#6E87CB" />
+        </svg>
+
+        <div className="swiss-container relative z-10">
           <RevealBlock className="max-w-xl mb-16">
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.12]">
               {features.title}
@@ -287,9 +309,20 @@ export const LandingSections: React.FC = () => {
         </div>
       </section>
 
+      {/* Seam Bridge: Features ↔ Privacy (smooth cubic right-edge capsule, no sharp corners) */}
+      <div className="relative z-20 h-0 pointer-events-none select-none no-print" aria-hidden="true">
+        <svg
+          className="hidden sm:block absolute right-0 top-0 -translate-y-1/2 w-40 h-60 lg:w-56 lg:h-72"
+          viewBox="0 0 224 288"
+          fill="none"
+        >
+          <path d="M 224 24 C 148 30, 88 92, 42 178 A 56 56 0 0 0 124 252 C 160 218, 194 182, 224 148 Z" fill="#6E87CB" />
+        </svg>
+      </div>
+
       {/* 3. Trust & Privacy — Asymmetric Swiss Editorial Split (no icon-cards) */}
-      <section id="privacy" className="w-full bg-paper py-24 lg:py-28">
-        <div className="swiss-container">
+      <section id="privacy" className="relative w-full bg-paper py-24 lg:py-28 overflow-hidden">
+        <div className="swiss-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <RevealBlock className="lg:col-span-5">
               <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.12]">
@@ -298,12 +331,18 @@ export const LandingSections: React.FC = () => {
               <p className="text-base text-ink-muted mt-4 leading-relaxed max-w-[48ch]">
                 {trust.subtitle}
               </p>
-              <Link
-                to={ROUTES.PRIVACY}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline mt-6"
-              >
-                {trust.ctaLabel}
-              </Link>
+              <div className="mt-6">
+                <ArrowFillButton
+                  variant="secondary"
+                  size="sm"
+                  btnText={trust.ctaLabel.replace(/\s*→\s*$/, '')}
+                  href={ROUTES.PRIVACY}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(ROUTES.PRIVACY);
+                  }}
+                />
+              </div>
             </RevealBlock>
 
             <div className="lg:col-span-7 space-y-4">
@@ -323,9 +362,20 @@ export const LandingSections: React.FC = () => {
         </div>
       </section>
 
+      {/* Seam Bridge: Privacy ↔ Resources (left-side rounded pill arch) */}
+      <div className="relative z-20 h-0 pointer-events-none select-none no-print" aria-hidden="true">
+        <svg
+          className="hidden lg:block absolute left-0 top-0 -translate-y-1/2 w-20 h-44 xl:w-24 xl:h-52"
+          viewBox="0 0 96 208"
+          fill="none"
+        >
+          <rect x="-80" y="0" width="172" height="208" rx="86" fill="#6E87CB" />
+        </svg>
+      </div>
+
       {/* 4. Resources Preview */}
-      <section id="resources" className="w-full bg-surface py-24 lg:py-28">
-        <div className="swiss-container">
+      <section id="resources" className="relative w-full bg-surface py-24 lg:py-28 overflow-hidden">
+        <div className="swiss-container relative z-10">
           <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
               <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.12]">
@@ -335,15 +385,21 @@ export const LandingSections: React.FC = () => {
                 {resourcesPreview.subtitle}
               </p>
             </div>
-            <Link
-              to={ROUTES.RESOURCES}
-              className="text-sm font-semibold text-accent hover:underline shrink-0"
-            >
-              {resourcesPreview.ctaLabel}
-            </Link>
+            <div className="shrink-0">
+              <ArrowFillButton
+                variant="secondary"
+                size="sm"
+                btnText={resourcesPreview.ctaLabel.replace(/\s*→\s*$/, '')}
+                href={ROUTES.RESOURCES}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(ROUTES.RESOURCES);
+                }}
+              />
+            </div>
           </RevealBlock>
 
-          <div data-ui="true" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {sampleResources.map((res) => (
               <ResourceRow key={res.id} resource={res} className="bg-paper" />
             ))}
@@ -351,20 +407,47 @@ export const LandingSections: React.FC = () => {
         </div>
       </section>
 
+      {/* Seam Bridge: Resources ↔ FAQ (left-edge rounded pill + right-edge arch) */}
+      <div className="relative z-20 h-0 pointer-events-none select-none no-print" aria-hidden="true">
+        <svg
+          className="hidden xl:block absolute left-0 top-0 -translate-y-1/2 w-16 h-48"
+          viewBox="0 0 64 192"
+          fill="none"
+        >
+          <rect x="-64" y="0" width="128" height="192" rx="64" fill="#6E87CB" />
+        </svg>
+        <svg
+          className="hidden sm:block absolute right-0 top-0 -translate-y-1/2 w-24 h-48 lg:w-32 lg:h-64"
+          viewBox="0 0 128 256"
+          fill="none"
+        >
+          <path d="M 128 0 A 128 128 0 0 0 128 256 Z" fill="#6E87CB" />
+        </svg>
+      </div>
+
       {/* 5. FAQ Accordion */}
-      <section id="faq" className="w-full bg-paper py-24 lg:py-28">
-        <div className="swiss-container">
+      <section id="faq" className="relative w-full bg-paper py-24 lg:py-28 overflow-hidden">
+        <div className="swiss-container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <RevealBlock className="lg:col-span-4">
               <h2 className="text-3xl font-display font-bold text-ink tracking-tight leading-[1.15]">
                 {faq.title}
               </h2>
               <p className="text-base text-ink-muted mt-3 leading-relaxed">
-                Still curious about how scoring works?{' '}
-                <Link to={ROUTES.ABOUT} className="text-accent font-semibold hover:underline">
-                  Read the rubric on About →
-                </Link>
+                Still curious about how scoring works?
               </p>
+              <div className="mt-5">
+                <ArrowFillButton
+                  variant="secondary"
+                  size="sm"
+                  btnText="Read the rubric on About"
+                  href={ROUTES.ABOUT}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(ROUTES.ABOUT);
+                  }}
+                />
+              </div>
             </RevealBlock>
 
             <div className="lg:col-span-8">
@@ -380,20 +463,31 @@ export const LandingSections: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Final Call to Action (with restrained geometric brand shape) */}
-      <section className="relative w-full bg-surface py-24 lg:py-28 overflow-hidden">
+      {/* Seam Bridge: FAQ ↔ Final CTA (smooth cubic right-edge capsule, no sharp corners) */}
+      <div className="relative z-20 h-0 pointer-events-none select-none no-print" aria-hidden="true">
         <svg
-          className="pointer-events-none absolute right-0 bottom-0 w-44 h-44 sm:w-64 sm:h-64 select-none"
-          viewBox="0 0 240 240"
+          className="hidden sm:block absolute right-0 top-0 -translate-y-1/2 w-44 h-56 lg:w-64 lg:h-72"
+          viewBox="0 0 256 288"
+          fill="none"
+        >
+          <path d="M 256 20 C 172 28, 102 92, 44 180 A 56 56 0 0 0 124 256 C 170 214, 214 172, 256 128 Z" fill="#6E87CB" />
+        </svg>
+      </div>
+
+      {/* 6. Final Call to Action (with Hero-matching abstract geometric brand shapes) */}
+      <section className="relative w-full bg-surface py-24 lg:py-28 overflow-x-clip">
+        <svg
+          className="pointer-events-none absolute right-0 bottom-0 translate-y-1/2 w-24 h-48 sm:w-32 sm:h-64 select-none z-20 no-print"
+          viewBox="0 0 128 256"
           fill="none"
           aria-hidden="true"
         >
-          <path d="M 240 0 C 120 20, 20 120, 0 240 L 240 240 Z" fill="#6E87CB" />
+          <path d="M 128 0 A 128 128 0 0 0 128 256 Z" fill="#6E87CB" />
         </svg>
 
         <div className="swiss-container relative z-10">
           <RevealBlock className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-ink tracking-tight leading-[1.08]">
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.12]">
               {finalCta.title}
             </h2>
             <p className="text-base text-ink-muted mt-4 leading-relaxed max-w-[55ch]">
@@ -401,27 +495,18 @@ export const LandingSections: React.FC = () => {
             </p>
             <div className="mt-8">
               <ArrowFillButton
+                variant="primary"
                 btnText={finalCta.buttonLabel}
                 href={ROUTES.ANALYZE}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate(ROUTES.ANALYZE);
                 }}
-                bgColor="#2B56D2"
-                borderColor="#2B56D2"
-                textColor="#FFFFFF"
-                fillBgColor="#FFFFFF"
-                fillTextColor="#2B56D2"
-                hoverFillBgColor="#FFFFFF"
-                hoverFillTextColor="#2B56D2"
-                arrowColor="#2B56D2"
-                hoverArrowColor="#2B56D2"
-                className="shadow-sm"
               />
             </div>
           </RevealBlock>
         </div>
       </section>
-    </>
+    </div>
   );
 };

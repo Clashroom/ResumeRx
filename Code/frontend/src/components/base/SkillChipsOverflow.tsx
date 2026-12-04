@@ -115,7 +115,7 @@ export const SkillChipsOverflow: React.FC<SkillChipsOverflowProps> = ({
   const displayedSkills = expanded ? skills : skills.slice(0, visibleCount);
 
   const defaultChipStyle = cn(
-    'bg-[#E7EEFC] text-[#242424] text-[10.5px] font-medium px-2.5 py-1 max-w-full truncate transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none',
+    'bg-accent-soft text-ink text-xs font-medium px-2.5 py-1 max-w-full truncate',
     chipClassName
   );
 
@@ -132,7 +132,7 @@ export const SkillChipsOverflow: React.FC<SkillChipsOverflowProps> = ({
             {skill}
           </Chip>
         ))}
-        <span className="inline-flex items-center justify-center rounded-full bg-[#E7EEFC] text-[10.5px] font-bold px-2.5 py-1 leading-none">
+        <span className="inline-flex items-center justify-center rounded-full bg-accent-soft text-xs font-bold px-2.5 py-1 leading-none">
           ...
         </span>
       </div>
@@ -154,7 +154,7 @@ export const SkillChipsOverflow: React.FC<SkillChipsOverflowProps> = ({
             }}
             title={`${hiddenCount} more: ${hiddenSkillNames}`}
             aria-label={`Show ${hiddenCount} more skill gaps`}
-            className="inline-flex items-center justify-center rounded-full bg-[#E7EEFC] hover:bg-[#D4E0FA] text-ink text-[10.5px] font-bold px-2.5 py-1 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="relative inline-flex items-center justify-center rounded-full bg-accent-soft hover:bg-accent/15 text-ink text-xs font-bold px-2.5 py-1 cursor-pointer transition-colors before:content-[''] before:absolute before:-inset-y-2.5 before:-inset-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             ...
           </button>
@@ -168,7 +168,7 @@ export const SkillChipsOverflow: React.FC<SkillChipsOverflowProps> = ({
               setExpanded(false);
             }}
             aria-label="Collapse extra skill gaps"
-            className="inline-flex items-center justify-center rounded-full bg-mist hover:bg-neutral-200 text-muted hover:text-ink text-[10px] font-semibold px-2.5 py-1 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="relative inline-flex items-center justify-center rounded-full bg-mist hover:bg-neutral-200 text-ink-muted hover:text-ink text-xs font-semibold px-2.5 py-1 cursor-pointer transition-colors before:content-[''] before:absolute before:-inset-y-2.5 before:-inset-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Less
           </button>

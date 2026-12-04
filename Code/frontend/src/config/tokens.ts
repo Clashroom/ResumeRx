@@ -9,14 +9,14 @@ export const TOKENS = {
     paper: '#FFFFFF',        // Page background
     surface: '#F4F5F7',      // Subtle panels, input backgrounds
     mist: '#F5F5F4',         // Subtle surfaces, table stripes
-    rule: '#E5E7EB',         // Hairlines, borders, dividers
-    muted: '#6B6B6B',        // Tertiary metadata / captions
+    rule: 'rgba(10, 10, 10, 0.11)', // Hairlines, borders, dividers
+    muted: '#575B62',        // Tertiary metadata / captions (WCAG AA+)
     accent: '#2B56D2',       // Brand cobalt blue ("Rx", primary links/CTAs)
     accentSoft: '#E7EEFC',   // Soft skill chips, hover tints
     brandShape: '#6E87CB',   // Periwinkle decorative shapes only (never text)
     ok: '#2E9E6B',           // Matched skill, strong score
-    warn: '#D98A00',         // Weak evidence, partial match
-    bad: '#D64545',          // Missing skill, errors
+    warn: '#B45309',         // Weak evidence, partial match (WCAG AA+)
+    bad: '#C82828',          // Missing skill, errors (WCAG AA+)
   },
   typography: {
     fontSans: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
@@ -33,7 +33,7 @@ export const TOKENS = {
     },
   },
   layout: {
-    maxWidth: '1280px',
+    maxWidth: '1360px',
     gridColumns: 12,
     gutter: '24px',
     spacingUnit: '8px',

@@ -15,7 +15,7 @@ export const SITE_CONTENT = {
     namePrefix: 'Resume',
     nameSuffix: 'Rx',
     tagline: 'Smarter Resume. Better Chances.',
-    metaTitle: 'ResumeRx — Analyze. Improve. Get Hired.',
+    metaTitle: 'ResumeRx — Evaluate • Elevate • Exceed',
     metaDescription:
       'Compare your resume with job descriptions to get a match score, identify skill gaps, and access resources to fill them — plus expert tips to tailor your resume.',
   },
@@ -27,8 +27,8 @@ export const SITE_CONTENT = {
     links: [
       { label: 'How it Works', href: '#how-it-works', enabled: true },
       { label: 'Features', href: '#features', enabled: true },
-      { label: 'Resources', href: '#resources', enabled: true },
-      { label: 'About', href: '#about', enabled: true },
+      { label: 'Resources', href: '/resources', enabled: true },
+      { label: 'About', href: '/about', enabled: true },
     ],
     ctaButton: 'Get Started',
     ctaAriaLabel: 'Get started analyzing your resume',
@@ -42,20 +42,21 @@ export const SITE_CONTENT = {
       taglinePill: 'Smarter Resume. Better Chances.',
       taglineIcon: 'Sparkles',
       displayTitlePrefix: 'ResumeRx',
-      headline: 'Analyze. Improve. Get Hired.',
+      headline: 'Evaluate • Elevate • Exceed',
+      headlineParts: ['Evaluate', 'Elevate', 'Exceed'],
       description:
         'Compare your resume with job descriptions to get a match score, identify skill gaps, and access resources to fill them — plus expert tips to tailor your resume.',
       primaryCta: 'Start Analyzing',
       primaryCtaAriaLabel: 'Start analyzing your resume now',
       githubCta: 'Star on GitHub',
-      githubUrl: 'https://github.com',
+      githubUrl: 'https://github.com/Clashroom/ResumeRx',
       githubCtaAriaLabel: 'Star ResumeRx on GitHub',
     },
 
     // Right-column static product preview card (as seen in reference hero)
     previewCard: {
       cardTitle: 'Match Score',
-      scoreValue: 87,
+      scoreValue: 81,
       scoreUnit: '%',
       scoreRingColor: '#2E9E6B', // 'ok' token
       verdictChip: {
@@ -63,7 +64,7 @@ export const SITE_CONTENT = {
         status: 'ok',
       },
       skillGapsTitle: 'Skill Gaps',
-      skillGapChips: ['System Design', 'Docker', 'Kubernetes'],
+      skillGapChips: ['Kubernetes', 'Distributed Systems', 'Docker'],
       recommendedResourcesTitle: 'Recommended Resources',
       resources: [
         {
@@ -223,7 +224,7 @@ export const SITE_CONTENT = {
         {
           title: 'Personal details are masked before analysis',
           description:
-            'Names, emails, phone numbers, and profile links can be previewed and redacted before text enters the analysis pipeline.',
+            'Emails, phone numbers, and profile links can be previewed and redacted before text enters the analysis pipeline.',
           icon: 'EyeOff',
         },
         {
@@ -291,7 +292,7 @@ export const SITE_CONTENT = {
 
   footer: {
     contactEmail: 'clashroom.dev@gmail.com',
-    githubUrl: 'https://github.com/clashroom',
+    githubUrl: 'https://github.com/Clashroom/ResumeRx',
     copyright: '© 2026 ResumeRx. Open-source, evidence-first resume diagnostics.',
   },
 
@@ -374,7 +375,7 @@ export const SITE_CONTENT = {
           label: 'Upload screenshots',
           subtitle: 'PNG, JPG, WEBP • Up to 5 images',
           hint: 'Upload in reading order. Thumbnails can be reordered after selection.',
-          reorderHint: 'Drag or click arrows to reorder images into reading order.',
+          reorderHint: 'Use the up/down arrows to reorder images into reading order.',
         },
         uploadPdf: {
           id: 'pdf',
@@ -387,7 +388,7 @@ export const SITE_CONTENT = {
     // Action & Privacy
     submitButton: 'Continue →',
     submittingButton: 'Preparing Analysis...',
-    privacyNote: 'Your resume stays on our open-source stack and can be deleted at any time.',
+    privacyNote: 'Open-source & private by design — documents are processed in memory and discarded after your session.',
 
     // Client-side validation errors
     errors: {
@@ -485,21 +486,20 @@ export const SITE_CONTENT = {
       verdictPrefix: 'Verdict:',
       tailoredScoreLabel: 'Tailored Match Score',
       scoreTransitionFormat: '{before} → {after}',
-      essentialSkillsBadge: 'Essential Skills Match',
-      preferredSkillsBadge: 'Preferred Skills Match',
+      essentialSkillsBadge: 'Must-have Skills Match',
+      preferredSkillsBadge: 'Good-to-have Skills Match',
       ctaTailoredResume: 'See tailored resume →',
       ctaDownloadPdf: 'Download PDF ↓',
     },
 
     // Sticky in-page navigation tabs
     navSections: [
-      { id: 'skill-gaps', label: '1. Skill Gaps' },
-      { id: 'critique', label: '2. Resume Critique' },
-      { id: 'roadmap', label: '3. Learning Roadmap' },
-    ],
-    optionalNavSections: [
-      { id: 'interview', label: 'Interview Prep' },
-      { id: 'graph', label: 'Skill Graph' },
+      { id: 'summary', label: '1. Summary & Score' },
+      { id: 'requirements', label: '2. Requirements Map' },
+      { id: 'skill-gaps', label: '3. Priority Study Plan' },
+      { id: 'suggestions', label: '4. Resume Critique' },
+      { id: 'roadmap', label: '5. Learning Roadmap' },
+      { id: 'unrecognised', label: '6. Unrecognised Skills' },
     ],
 
     // Section 1: Skill Gap Table

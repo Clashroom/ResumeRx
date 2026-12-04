@@ -13,7 +13,7 @@ export const NotFoundPage: React.FC = () => {
       <PageTransition className="swiss-container py-20 max-w-xl">
         <EmptyState
           icon={<FileQuestion className="w-5 h-5 text-accent" aria-hidden="true" />}
-          title="404 — Page Not Found"
+          title="Page not found"
           description="The page you requested does not exist or may have moved."
           actionLabel="Back to Home →"
           onAction={() => navigate(ROUTES.HOME)}
@@ -40,7 +40,7 @@ export const ReportExpiredPage: React.FC = () => {
   );
 };
 
-export const ErrorPage: React.FC = () => {
+export const ErrorPage: React.FC<{ onReset?: () => void }> = ({ onReset }) => {
   const navigate = useNavigate();
   return (
     <Shell>
@@ -50,7 +50,10 @@ export const ErrorPage: React.FC = () => {
           title="Something went wrong"
           description="An unexpected error interrupted your session. Your uploaded files were not permanently stored."
           actionLabel="Try a new analysis →"
-          onAction={() => navigate(ROUTES.ANALYZE)}
+          onAction={() => {
+            onReset?.();
+            navigate(ROUTES.ANALYZE);
+          }}
         />
       </PageTransition>
     </Shell>

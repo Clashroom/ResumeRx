@@ -1,41 +1,124 @@
-import { useEffect } from 'react';
+import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { ROUTE_PATHS } from '@/config/routes';
+import { RouteLoader } from '@/components/ui/RouteLoader';
 import { HomePage } from '@/pages/HomePage';
-import { AnalyzePage } from '@/pages/AnalyzePage';
-import { ReviewPage } from '@/pages/ReviewPage';
-import { ProgressPage } from '@/pages/ProgressPage';
-import { ReportPage } from '@/pages/ReportPage';
-import { TailoredResumePage } from '@/pages/TailoredResumePage';
-import { InterviewPage } from '@/pages/InterviewPage';
-import { SkillGraphPage } from '@/pages/SkillGraphPage';
-import { ResourcesPage } from '@/pages/ResourcesPage';
-import { AboutPage } from '@/pages/AboutPage';
-import { PrivacyPage } from '@/pages/PrivacyPage';
-import { TermsPage } from '@/pages/TermsPage';
-import { NotFoundPage, ReportExpiredPage, ErrorPage } from '@/pages/SystemPages';
+
+const AnalyzePage = lazy(() =>
+  import('@/pages/AnalyzePage').then((m) => ({ default: m.AnalyzePage }))
+);
+const ReviewPage = lazy(() =>
+  import('@/pages/ReviewPage').then((m) => ({ default: m.ReviewPage }))
+);
+const ProgressPage = lazy(() =>
+  import('@/pages/ProgressPage').then((m) => ({ default: m.ProgressPage }))
+);
+const ReportPage = lazy(() =>
+  import('@/pages/ReportPage').then((m) => ({ default: m.ReportPage }))
+);
+const TailoredResumePage = lazy(() =>
+  import('@/pages/TailoredResumePage').then((m) => ({ default: m.TailoredResumePage }))
+);
+const InterviewPage = lazy(() =>
+  import('@/pages/InterviewPage').then((m) => ({ default: m.InterviewPage }))
+);
+const SkillGraphPage = lazy(() =>
+  import('@/pages/SkillGraphPage').then((m) => ({ default: m.SkillGraphPage }))
+);
+const ResourcesPage = lazy(() =>
+  import('@/pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage }))
+);
+const AboutPage = lazy(() =>
+  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const ReportExpiredPage = lazy(() =>
+  import('@/pages/SystemPages').then((m) => ({ default: m.ReportExpiredPage }))
+);
+const ErrorPage = lazy(() =>
+  import('@/pages/SystemPages').then((m) => ({ default: m.ErrorPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('@/pages/SystemPages').then((m) => ({ default: m.NotFoundPage }))
+);
+
+function RouteSuspenseFallback() {
+  return (
+    <div className="min-h-screen bg-paper" role="status" aria-label="Loading page">
+      <div className="fixed top-0 inset-x-0 h-[2.5px] bg-accent/20 overflow-hidden">
+        <div className="h-full w-1/3 bg-accent animate-pulse motion-reduce:animate-none" />
+      </div>
+    </div>
+  );
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        el.scrollIntoView();
-        return;
-      }
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
     }
-    window.scrollTo(0, 0);
+    const existing = document.querySelector(hash);
+    if (existing) {
+      existing.scrollIntoView();
+      return;
+    }
+    // Wait briefly for React.lazy route chunks to mount the target element
+    const observer = new MutationObserver(() => {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView();
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    const timeout = window.setTimeout(() => observer.disconnect(), 1500);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+    };
   }, [pathname, hash]);
   return null;
 }
 
-export function App() {
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Error handled visually via ErrorPage fallback
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <Suspense fallback={<RouteSuspenseFallback />}>
+          <ErrorPage onReset={() => this.setState({ hasError: false })} />
+        </Suspense>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function RoutedRoutes() {
+  const { pathname } = useLocation();
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollToTop />
+    <RouteErrorBoundary key={pathname}>
+      <Suspense fallback={<RouteSuspenseFallback />}>
         <Routes>
           <Route path={ROUTE_PATHS.HOME} element={<HomePage />} />
           <Route path={ROUTE_PATHS.ANALYZE} element={<AnalyzePage />} />
@@ -54,6 +137,18 @@ export function App() {
           <Route path={ROUTE_PATHS.ERROR} element={<ErrorPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+      </Suspense>
+    </RouteErrorBoundary>
+  );
+}
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <RouteLoader />
+        <RoutedRoutes />
       </BrowserRouter>
     </MotionConfig>
   );

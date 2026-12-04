@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
-import { Button } from '@/components/base/Button';
+import ArrowFillButton from '@/components/ui/arrow-fill-button';
 import { Chip } from '@/components/base/Chip';
 import { PageTransition } from '@/components/ui/SwissMotion';
 import { SITE_CONTENT } from '@/config/content';
@@ -17,13 +17,10 @@ export const AboutPage: React.FC = () => {
     <Shell>
       <PageTransition className="swiss-container py-12 max-w-4xl space-y-12">
         <header className="pb-8 hairline-b">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent block mb-2">
-            {aboutPage.eyebrow}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-display font-bold text-ink tracking-tight leading-[1.08]">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold text-ink tracking-tight leading-[1.08]">
             {aboutPage.title}
           </h1>
-          <p className="text-base sm:text-lg text-ink-muted mt-4 leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-ink-muted mt-4 leading-relaxed max-w-[65ch]">
             {aboutPage.subtitle}
           </p>
         </header>
@@ -33,19 +30,19 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
             On this page
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-accent">
-            <li><a href="#mission" className="hover:underline">1. Mission & Evidence Rule</a></li>
-            <li><a href="#rubric" className="hover:underline">2. Scoring Rubric</a></li>
-            <li><a href="#limitations" className="hover:underline">3. Honest Limitations</a></li>
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold text-accent">
+            <li><a href="#mission" className="min-h-[44px] inline-flex items-center hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Mission & Evidence Rule</a></li>
+            <li><a href="#rubric" className="min-h-[44px] inline-flex items-center hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Scoring Rubric</a></li>
+            <li><a href="#limitations" className="min-h-[44px] inline-flex items-center hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">Honest Limitations</a></li>
           </ul>
         </nav>
 
         <section id="mission" className="space-y-4">
-          <h2 className="text-2xl font-display font-bold text-ink">1. Mission & Evidence Rule</h2>
-          <p className="text-base text-ink-muted leading-relaxed">
+          <h2 className="text-2xl font-display font-bold text-ink">Mission & Evidence Rule</h2>
+          <p className="text-base text-ink-muted leading-relaxed max-w-[68ch]">
             Most resume checkers output an unexplained score or rewrite bullets by stuffing keywords you have never used. ResumeRx takes an evidence-first approach: every requirement extracted from a job description is linked directly to a verbatim quote in your resume, or explicitly marked Missing.
           </p>
-          <p className="text-base text-ink-muted leading-relaxed">
+          <p className="text-base text-ink-muted leading-relaxed max-w-[68ch]">
             When our tailoring agent suggests clearer phrasing, it only restructures verified achievements and raises an Honesty Flag for any missing requirement.
           </p>
         </section>
@@ -56,8 +53,8 @@ export const AboutPage: React.FC = () => {
             <p className="text-sm text-ink-muted mt-1">{aboutPage.rubricSubtitle}</p>
           </div>
 
-          <div className="rounded-2xl border border-rule bg-paper overflow-hidden">
-            <table className="w-full text-left border-collapse text-sm">
+          <div className="rounded-2xl border border-rule bg-paper overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left border-collapse text-sm">
               <thead>
                 <tr className="hairline-b bg-surface/70 text-xs uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-5 font-semibold">Band</th>
@@ -118,9 +115,16 @@ export const AboutPage: React.FC = () => {
         </section>
 
         <div className="pt-6 hairline-t">
-          <Button variant="hero" size="lg" onClick={() => navigate(ROUTES.ANALYZE)}>
-            Try ResumeRx on your resume →
-          </Button>
+          <ArrowFillButton
+            variant="primary"
+            size="lg"
+            btnText="Try ResumeRx on your resume"
+            href={ROUTES.ANALYZE}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(ROUTES.ANALYZE);
+            }}
+          />
         </div>
       </PageTransition>
     </Shell>

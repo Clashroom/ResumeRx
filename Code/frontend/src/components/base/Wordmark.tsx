@@ -67,7 +67,11 @@ export const Wordmark: React.FC<WordmarkProps> = ({
 
   if (asLink) {
     return (
-      <Link to="/" className="inline-block transition-opacity hover:opacity-90">
+      <Link
+        to="/"
+        aria-label="ResumeRx home"
+        className="min-h-[44px] inline-flex items-center rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      >
         {content}
       </Link>
     );
