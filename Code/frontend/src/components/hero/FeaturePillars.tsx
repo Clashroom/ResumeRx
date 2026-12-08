@@ -1,9 +1,12 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { SITE_CONTENT } from '@/config/content';
+import { SWISS_EASE } from '@/utils/motion';
 import { Puzzle, BookOpen, Lightbulb } from 'lucide-react';
 
 export const FeaturePillars: React.FC = () => {
   const { bottomPillars } = SITE_CONTENT.home;
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const renderIcon = (name: string) => {
     const iconProps = { className: 'w-7 h-7 text-ink stroke-[1.5]', 'aria-hidden': true as const };
@@ -43,8 +46,11 @@ export const FeaturePillars: React.FC = () => {
       <div className="w-full pl-20 pr-5 sm:pl-24 sm:pr-6 lg:pl-28 bg-paper py-4 sm:py-5">
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x divide-rule">
           {bottomPillars.map((pillar, idx) => (
-            <div
+            <motion.div
               key={pillar.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.44, delay: 0.52 + idx * 0.07, ease: SWISS_EASE }}
               className={`flex items-center justify-start lg:justify-center gap-3 ${
                 idx === 0
                   ? 'lg:pr-5'
@@ -53,9 +59,14 @@ export const FeaturePillars: React.FC = () => {
                     : 'lg:px-5'
               }`}
             >
-              <div className="shrink-0 text-ink">
+              <motion.div
+                initial={prefersReducedMotion ? false : { scale: 0.85, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.36, delay: 0.56 + idx * 0.07, ease: SWISS_EASE }}
+                className="shrink-0 text-ink"
+              >
                 {renderIcon(pillar.iconName)}
-              </div>
+              </motion.div>
               <div>
                 <p className="text-[13.5px] font-bold text-ink leading-tight tracking-tight">
                   {pillar.title}
@@ -64,7 +75,7 @@ export const FeaturePillars: React.FC = () => {
                   {pillar.subtitle}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

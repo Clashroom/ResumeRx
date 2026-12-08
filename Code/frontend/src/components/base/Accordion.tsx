@@ -16,7 +16,7 @@ interface AccordionProps {
 }
 
 export const Accordion: React.FC<AccordionProps> = ({ items, className }) => {
-  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <div className={cn('space-y-2.5', className)}>

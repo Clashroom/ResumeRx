@@ -25,8 +25,7 @@ export const SITE_CONTENT = {
   // ---------------------------------------------------------------------------
   nav: {
     links: [
-      { label: 'How it Works', href: '#how-it-works', enabled: true },
-      { label: 'Features', href: '#features', enabled: true },
+      { label: 'Home', href: '/', enabled: true },
       { label: 'Resources', href: '/resources', enabled: true },
       { label: 'About', href: '/about', enabled: true },
     ],

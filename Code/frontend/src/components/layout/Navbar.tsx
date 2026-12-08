@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, Menu, Plus, X } from 'lucide-react';
 import { Wordmark } from '@/components/base/Wordmark';
 import ArrowFillButton from '@/components/ui/arrow-fill-button';
 import { Button } from '@/components/base/Button';
 import { SITE_CONTENT } from '@/config/content';
 import { ROUTES } from '@/config/routes';
+import { SWISS_EASE } from '@/utils/motion';
 
 interface NavbarProps {
   /** Simplified header for Analyze, Review, Progress, and Report screens (Guide §3) */
@@ -23,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { nav } = SITE_CONTENT;
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
@@ -128,35 +131,47 @@ export const Navbar: React.FC<NavbarProps> = ({
   }
 
   const isHomePage = location.pathname === ROUTES.HOME;
+  const shouldAnimateHero = isHomePage && !prefersReducedMotion;
 
-  const visibleLinks = isHomePage
-    ? nav.links
-        .filter((link) => link.enabled)
-        .map((link) => {
-          if (link.label === 'Resources') {
-            return { label: link.label, type: 'route' as const, to: ROUTES.RESOURCES };
-          }
-          if (link.label === 'About') {
-            return { label: link.label, type: 'route' as const, to: ROUTES.ABOUT };
-          }
-          return { label: link.label, type: 'anchor' as const, to: link.href };
-        })
-    : [
-        { label: 'Home', type: 'route' as const, to: ROUTES.HOME },
-        { label: 'Resources', type: 'route' as const, to: ROUTES.RESOURCES },
-        { label: 'About', type: 'route' as const, to: ROUTES.ABOUT },
-      ];
+  const routeMap: Record<(typeof nav.links)[number]['label'], string> = {
+    Home: ROUTES.HOME,
+    Resources: ROUTES.RESOURCES,
+    About: ROUTES.ABOUT,
+  };
+
+  const visibleLinks = nav.links
+    .filter((link) => link.enabled)
+    .map((link) => ({
+      label: link.label,
+      type: 'route' as const,
+      to: routeMap[link.label],
+    }));
 
   return (
     <header className="w-full relative no-print">
       {/* Bottom hairline using semi-transparent ink so it merges naturally over blue background shapes */}
-      <div
-        className="absolute bottom-0 inset-x-0 h-px bg-ink/[0.11] z-0 pointer-events-none"
-        aria-hidden="true"
-      />
+      {shouldAnimateHero ? (
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.6, ease: SWISS_EASE }}
+          className="absolute bottom-0 inset-x-0 h-px bg-ink/[0.11] origin-left z-0 pointer-events-none"
+          aria-hidden="true"
+        />
+      ) : (
+        <div
+          className="absolute bottom-0 inset-x-0 h-px bg-ink/[0.11] z-0 pointer-events-none"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Interactive navbar content at z-20 so Wordmark, links, and Get Started sit above background shapes */}
-      <div className="swiss-container relative z-20 py-4 sm:py-5 flex items-center justify-between gap-4 sm:gap-6">
+      <motion.div
+        initial={shouldAnimateHero ? { opacity: 0, y: -8 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.06, ease: SWISS_EASE }}
+        className="swiss-container relative z-20 py-4 sm:py-5 flex items-center justify-between gap-4 sm:gap-6"
+      >
         {/* Left: Wordmark */}
         <Wordmark size="xl" />
 
@@ -228,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (

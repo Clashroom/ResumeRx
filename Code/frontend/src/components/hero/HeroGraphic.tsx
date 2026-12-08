@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { SWISS_EASE } from '@/utils/motion';
 
 /**
  * Background blue geometric shapes (z-[5]):
@@ -6,12 +8,17 @@ import React from 'react';
  * - Sits BELOW navbar content (z-20), hero content (z-10), and the bottom rectangular feature bar (z-10).
  */
 export const HeroGraphic: React.FC = () => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <div
       className="pointer-events-none absolute top-0 inset-x-0 h-[660px] overflow-hidden z-[5] select-none no-print"
       aria-hidden="true"
     >
-      <svg
+      <motion.svg
+        initial={prefersReducedMotion ? false : { opacity: 0, x: 56, y: -56 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 0.72, ease: SWISS_EASE }}
         className="w-full h-full"
         viewBox="0 0 1440 660"
         preserveAspectRatio="xMaxYMin slice"
@@ -23,25 +30,31 @@ export const HeroGraphic: React.FC = () => {
           d="M 1270 -20 L 1480 -20 L 1480 120 L 1142 566 A 92 92 0 0 1 996 454 Z"
           fill="#6E87CB"
         />
-      </svg>
+      </motion.svg>
     </div>
   );
 };
 
 export const HeroBottomRightAccent: React.FC = () => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <div
       className="pointer-events-none absolute bottom-0 right-0 w-44 h-44 sm:w-56 sm:h-56 overflow-hidden z-[5] select-none no-print"
       aria-hidden="true"
     >
-      <svg
+      <motion.svg
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.14, ease: SWISS_EASE }}
+        style={{ transformOrigin: '100% 100%' }}
         className="w-full h-full"
         viewBox="0 0 240 240"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <circle cx="240" cy="240" r="215" fill="#6E87CB" />
-      </svg>
+      </motion.svg>
     </div>
   );
 };
@@ -52,12 +65,18 @@ export const HeroBottomRightAccent: React.FC = () => {
  * seamlessly over the FeaturePillars bar and down into the section below.
  */
 export const HeroBottomLeftAccent: React.FC = () => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <div
       className="pointer-events-none absolute bottom-0 left-0 translate-y-1/2 z-20 select-none no-print"
       aria-hidden="true"
     >
-      <svg
+      <motion.svg
+        initial={prefersReducedMotion ? false : { opacity: 0, x: -24, scale: 0.84 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.62, delay: 0.24, ease: SWISS_EASE }}
+        style={{ transformOrigin: '0% 50%' }}
         width="112"
         height="224"
         viewBox="0 0 112 224"
@@ -69,7 +88,7 @@ export const HeroBottomLeftAccent: React.FC = () => {
           d="M 0 0 A 112 112 0 0 1 0 224 Z"
           fill="#6E87CB"
         />
-      </svg>
+      </motion.svg>
     </div>
   );
 };
